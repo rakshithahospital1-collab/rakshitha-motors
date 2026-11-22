@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ElectricRouteImport } from './routes/electric'
+import { Route as ExchangeRouteImport } from './routes/exchange'
+import { Route as MopedsRouteImport } from './routes/mopeds'
+import { Route as MotorcyclesRouteImport } from './routes/motorcycles'
+import { Route as PickupDropRouteImport } from './routes/pickup-drop'
+import { Route as ScootersRouteImport } from './routes/scooters'
+import { Route as ServicesRouteImport } from './routes/services'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElectricRoute = ElectricRouteImport.update({
+  id: '/electric',
+  path: '/electric',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExchangeRoute = ExchangeRouteImport.update({
+  id: '/exchange',
+  path: '/exchange',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MopedsRoute = MopedsRouteImport.update({
+  id: '/mopeds',
+  path: '/mopeds',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MotorcyclesRoute = MotorcyclesRouteImport.update({
+  id: '/motorcycles',
+  path: '/motorcycles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PickupDropRoute = PickupDropRouteImport.update({
+  id: '/pickup-drop',
+  path: '/pickup-drop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScootersRoute = ScootersRouteImport.update({
+  id: '/scooters',
+  path: '/scooters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/electric': typeof ElectricRoute
+  '/exchange': typeof ExchangeRoute
+  '/mopeds': typeof MopedsRoute
+  '/motorcycles': typeof MotorcyclesRoute
+  '/pickup-drop': typeof PickupDropRoute
+  '/scooters': typeof ScootersRoute
+  '/services': typeof ServicesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/electric': typeof ElectricRoute
+  '/exchange': typeof ExchangeRoute
+  '/mopeds': typeof MopedsRoute
+  '/motorcycles': typeof MotorcyclesRoute
+  '/pickup-drop': typeof PickupDropRoute
+  '/scooters': typeof ScootersRoute
+  '/services': typeof ServicesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/electric': typeof ElectricRoute
+  '/exchange': typeof ExchangeRoute
+  '/mopeds': typeof MopedsRoute
+  '/motorcycles': typeof MotorcyclesRoute
+  '/pickup-drop': typeof PickupDropRoute
+  '/scooters': typeof ScootersRoute
+  '/services': typeof ServicesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/electric'
+    | '/exchange'
+    | '/mopeds'
+    | '/motorcycles'
+    | '/pickup-drop'
+    | '/scooters'
+    | '/services'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/electric'
+    | '/exchange'
+    | '/mopeds'
+    | '/motorcycles'
+    | '/pickup-drop'
+    | '/scooters'
+    | '/services'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/electric'
+    | '/exchange'
+    | '/mopeds'
+    | '/motorcycles'
+    | '/pickup-drop'
+    | '/scooters'
+    | '/services'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  ElectricRoute: typeof ElectricRoute
+  ExchangeRoute: typeof ExchangeRoute
+  MopedsRoute: typeof MopedsRoute
+  MotorcyclesRoute: typeof MotorcyclesRoute
+  PickupDropRoute: typeof PickupDropRoute
+  ScootersRoute: typeof ScootersRoute
+  ServicesRoute: typeof ServicesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/electric': {
+      id: '/electric'
+      path: '/electric'
+      fullPath: '/electric'
+      preLoaderRoute: typeof ElectricRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exchange': {
+      id: '/exchange'
+      path: '/exchange'
+      fullPath: '/exchange'
+      preLoaderRoute: typeof ExchangeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mopeds': {
+      id: '/mopeds'
+      path: '/mopeds'
+      fullPath: '/mopeds'
+      preLoaderRoute: typeof MopedsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/motorcycles': {
+      id: '/motorcycles'
+      path: '/motorcycles'
+      fullPath: '/motorcycles'
+      preLoaderRoute: typeof MotorcyclesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pickup-drop': {
+      id: '/pickup-drop'
+      path: '/pickup-drop'
+      fullPath: '/pickup-drop'
+      preLoaderRoute: typeof PickupDropRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scooters': {
+      id: '/scooters'
+      path: '/scooters'
+      fullPath: '/scooters'
+      preLoaderRoute: typeof ScootersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  ElectricRoute: ElectricRoute,
+  ExchangeRoute: ExchangeRoute,
+  MopedsRoute: MopedsRoute,
+  MotorcyclesRoute: MotorcyclesRoute,
+  PickupDropRoute: PickupDropRoute,
+  ScootersRoute: ScootersRoute,
+  ServicesRoute: ServicesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep dealership copy, product lineup, form definitions, and editable business details centralized in `src/data/site.ts` so the site remains easy to maintain.
