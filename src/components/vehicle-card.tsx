@@ -19,6 +19,7 @@ export type Vehicle = {
   tagline: string;
   image: string;
   highlights: string[];
+  badge?: string;
 };
 
 export function VehicleCard({ vehicle, compact = false }: { vehicle: Vehicle; compact?: boolean }) {
@@ -44,7 +45,7 @@ export function VehicleCard({ vehicle, compact = false }: { vehicle: Vehicle; co
   }
 
   return (
-    <article className={`vehicle-card${compact ? " vehicle-card--compact" : ""}`}>
+    <article className={`vehicle-card reveal${compact ? " vehicle-card--compact" : ""}`}>
       <div className="vehicle-card__image-wrap">
         <img
           className="vehicle-card__image"
@@ -53,6 +54,7 @@ export function VehicleCard({ vehicle, compact = false }: { vehicle: Vehicle; co
           loading="lazy"
         />
         <span className="vehicle-card__category">{vehicle.category}</span>
+        {vehicle.badge ? <span className="vehicle-card__badge">{vehicle.badge}</span> : null}
       </div>
       <div className="vehicle-card__body">
         <div>

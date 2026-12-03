@@ -81,16 +81,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Rakshitha Motors | Authorized TVS Dealer" },
+      { title: "Rakshitha Motors | Authorized Hero Dealer" },
       {
         name: "description",
-        content: "TVS vehicle sales, service, genuine parts and exchange at Rakshitha Motors.",
+        content: "Hero vehicle sales, service, genuine parts and exchange at Rakshitha Motors.",
       },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Rakshitha Motors | Authorized TVS Dealer" },
+      { property: "og:title", content: "Rakshitha Motors | Authorized Hero Dealer" },
       {
         property: "og:description",
-        content: "TVS vehicle sales, service, genuine parts and exchange at Rakshitha Motors.",
+        content: "Hero vehicle sales, service, genuine parts and exchange at Rakshitha Motors.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],

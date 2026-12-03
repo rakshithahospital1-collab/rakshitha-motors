@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   Facebook,
@@ -8,6 +8,7 @@ import {
   Menu,
   MessageCircle,
   Phone,
+  Wrench,
   X,
   Youtube,
 } from "lucide-react";
@@ -20,24 +21,85 @@ function DealerBadge() {
 
   return (
     <div className="dealer-badge">
-      <div className="dealer-logo-slot" aria-label="TVS logo placeholder">
+      <div className="dealer-logo-slot" aria-label="Hero MotoCorp logo">
         <img
           className="dealer-logo-slot__image"
           src={siteInfo.logoPath}
-          alt="TVS Motor Company logo"
+          alt="Hero MotoCorp logo"
           hidden={!logoAvailable}
           onLoad={() => setLogoAvailable(true)}
           onError={() => setLogoAvailable(false)}
         />
-        {!logoAvailable ? <span className="dealer-logo-slot__fallback">TVS logo</span> : null}
+        {!logoAvailable ? <span className="dealer-logo-slot__fallback">HERO</span> : null}
       </div>
       <span className="dealer-badge__label">Authorized<br />Dealer</span>
     </div>
   );
 }
 
+function useScrollReveal() {
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.dataset["reveal"] = "on";
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+    );
+
+    const watch = (scope: ParentNode) => {
+      scope.querySelectorAll(".reveal:not(.is-visible)").forEach((element) => observer.observe(element));
+    };
+    watch(document);
+
+    const mutations = new MutationObserver(() => watch(document));
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+    };
+  }, []);
+}
+
+function whatsappHref() {
+  const digits = siteInfo.whatsappNumber.replace(/\D/g, "");
+  if (!digits) return null;
+  const recipient = digits.startsWith("91") && digits.length === 12 ? digits : `91${digits}`;
+  return `https://wa.me/${recipient}?text=${encodeURIComponent(`Hi ${siteInfo.name}, I have an enquiry.`)}`;
+}
+
+function MobileActionBar() {
+  const wa = whatsappHref();
+  const phone = siteInfo.phone.replace(/[^\d+]/g, "");
+  return (
+    <nav className="mobile-action-bar" aria-label="Quick contact">
+      {phone ? (
+        <a href={`tel:${phone}`}><Phone aria-hidden="true" /><span>Call</span></a>
+      ) : (
+        <Link to="/contact"><Phone aria-hidden="true" /><span>Call</span></Link>
+      )}
+      {wa ? (
+        <a href={wa} target="_blank" rel="noreferrer" className="mobile-action-bar__wa"><MessageCircle aria-hidden="true" /><span>WhatsApp</span></a>
+      ) : (
+        <Link to="/contact" className="mobile-action-bar__wa"><MessageCircle aria-hidden="true" /><span>WhatsApp</span></Link>
+      )}
+      <Link to="/services" className="mobile-action-bar__primary"><Wrench aria-hidden="true" /><span>Book Service</span></Link>
+    </nav>
+  );
+}
+
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  useScrollReveal();
   const addressText = siteInfo.address || pageCopy.footer.addressPending;
   const mapSearch = siteInfo.address || siteInfo.name;
   const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapSearch)}`;
@@ -141,16 +203,24 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      <Button
-        className="whatsapp-float"
-        variant="outline"
-        size="icon"
-        disabled={!siteInfo.whatsappNumber}
-        title={pageCopy.controls.whatsappPending}
-        aria-label={pageCopy.controls.whatsappPending}
-      >
-        <MessageCircle aria-hidden="true" />
-      </Button>
+      {whatsappHref() ? (
+        <a className="whatsapp-float" href={whatsappHref() ?? undefined} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
+          <MessageCircle aria-hidden="true" />
+        </a>
+      ) : (
+        <Button
+          className="whatsapp-float"
+          variant="outline"
+          size="icon"
+          disabled
+          title={pageCopy.controls.whatsappPending}
+          aria-label={pageCopy.controls.whatsappPending}
+        >
+          <MessageCircle aria-hidden="true" />
+        </Button>
+      )}
+
+      <MobileActionBar />
     </>
   );
 }

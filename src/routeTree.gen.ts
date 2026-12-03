@@ -14,7 +14,6 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ElectricRouteImport } from './routes/electric'
 import { Route as ExchangeRouteImport } from './routes/exchange'
-import { Route as MopedsRouteImport } from './routes/mopeds'
 import { Route as MotorcyclesRouteImport } from './routes/motorcycles'
 import { Route as PickupDropRouteImport } from './routes/pickup-drop'
 import { Route as ScootersRouteImport } from './routes/scooters'
@@ -45,11 +44,6 @@ const ExchangeRoute = ExchangeRouteImport.update({
   path: '/exchange',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MopedsRoute = MopedsRouteImport.update({
-  id: '/mopeds',
-  path: '/mopeds',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MotorcyclesRoute = MotorcyclesRouteImport.update({
   id: '/motorcycles',
   path: '/motorcycles',
@@ -77,7 +71,6 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/electric': typeof ElectricRoute
   '/exchange': typeof ExchangeRoute
-  '/mopeds': typeof MopedsRoute
   '/motorcycles': typeof MotorcyclesRoute
   '/pickup-drop': typeof PickupDropRoute
   '/scooters': typeof ScootersRoute
@@ -89,7 +82,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/electric': typeof ElectricRoute
   '/exchange': typeof ExchangeRoute
-  '/mopeds': typeof MopedsRoute
   '/motorcycles': typeof MotorcyclesRoute
   '/pickup-drop': typeof PickupDropRoute
   '/scooters': typeof ScootersRoute
@@ -102,7 +94,6 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/electric': typeof ElectricRoute
   '/exchange': typeof ExchangeRoute
-  '/mopeds': typeof MopedsRoute
   '/motorcycles': typeof MotorcyclesRoute
   '/pickup-drop': typeof PickupDropRoute
   '/scooters': typeof ScootersRoute
@@ -116,7 +107,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/electric'
     | '/exchange'
-    | '/mopeds'
     | '/motorcycles'
     | '/pickup-drop'
     | '/scooters'
@@ -128,7 +118,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/electric'
     | '/exchange'
-    | '/mopeds'
     | '/motorcycles'
     | '/pickup-drop'
     | '/scooters'
@@ -140,7 +129,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/electric'
     | '/exchange'
-    | '/mopeds'
     | '/motorcycles'
     | '/pickup-drop'
     | '/scooters'
@@ -153,7 +141,6 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ElectricRoute: typeof ElectricRoute
   ExchangeRoute: typeof ExchangeRoute
-  MopedsRoute: typeof MopedsRoute
   MotorcyclesRoute: typeof MotorcyclesRoute
   PickupDropRoute: typeof PickupDropRoute
   ScootersRoute: typeof ScootersRoute
@@ -197,13 +184,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExchangeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mopeds': {
-      id: '/mopeds'
-      path: '/mopeds'
-      fullPath: '/mopeds'
-      preLoaderRoute: typeof MopedsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/motorcycles': {
       id: '/motorcycles'
       path: '/motorcycles'
@@ -241,7 +221,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ElectricRoute: ElectricRoute,
   ExchangeRoute: ExchangeRoute,
-  MopedsRoute: MopedsRoute,
   MotorcyclesRoute: MotorcyclesRoute,
   PickupDropRoute: PickupDropRoute,
   ScootersRoute: ScootersRoute,

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const siteInfo = {
   name: "Rakshitha Motors",
-  descriptor: "Authorized TVS Motor Company Dealer",
+  descriptor: "Authorized Hero MotoCorp Dealer",
   domain: "rakshithamotors.com",
   email: "info@rakshithamotors.com",
   phone: "",
@@ -10,41 +10,36 @@ export const siteInfo = {
   address: "",
   city: "",
   hours: "",
-  logoPath: "/tvs-logo.png",
+  logoPath: "/hero-logo.png",
   disclaimer:
-    "Rakshitha Motors is an authorized dealer of TVS Motor Company. TVS and model names are trademarks of TVS Motor Company.",
+    "Rakshitha Motors is an authorized dealer of Hero MotoCorp Ltd. Hero and model names are trademarks of Hero MotoCorp Ltd.",
 } as const;
 
 export const seoPages = {
   home: {
-    title: "Rakshitha Motors | Authorized TVS Dealer",
+    title: "Rakshitha Motors | Authorized Hero Dealer",
     description:
-      "Discover TVS motorcycles, scooters and electric vehicles, book service, explore exchange and find genuine parts at Rakshitha Motors.",
+      "Discover Hero motorcycles, scooters and Vida electric scooters, book service, explore exchange and find genuine parts at Rakshitha Motors.",
   },
   motorcycles: {
-    title: "TVS Motorcycles | Rakshitha Motors",
+    title: "Hero Motorcycles | Rakshitha Motors",
     description:
-      "Explore the TVS motorcycle range at Rakshitha Motors, from Apache and Ronin to Raider, Radeon and Sport. Enquire or book a test ride.",
+      "Explore the Hero motorcycle range at Rakshitha Motors, from Xtreme, Xpulse and Karizma to Splendor+, Glamour and Passion+. Enquire or book a test ride.",
   },
   scooters: {
-    title: "TVS Scooters | Rakshitha Motors",
+    title: "Hero Scooters | Rakshitha Motors",
     description:
-      "Find a TVS scooter for your everyday ride. Explore Ntorq, Jupiter and Zest models with Rakshitha Motors.",
+      "Find a Hero scooter for your everyday ride. Explore Xoom, Destini and Pleasure+ models with Rakshitha Motors.",
   },
   electric: {
-    title: "TVS Electric Vehicles | Rakshitha Motors",
+    title: "Vida Electric by Hero | Rakshitha Motors",
     description:
-      "Explore the TVS electric range at Rakshitha Motors, including iQube, Orbiter and TVS X. Ask us about a test ride.",
-  },
-  mopeds: {
-    title: "TVS XL100 Moped | Rakshitha Motors",
-    description:
-      "Discover the TVS XL100 moped at Rakshitha Motors and enquire about current availability and a test ride.",
+      "Explore Vida electric scooters by Hero at Rakshitha Motors, including the Vida V2 Plus. Ask us about a test ride.",
   },
   services: {
-    title: "TVS Two-Wheeler Service | Rakshitha Motors",
+    title: "Hero Two-Wheeler Service | Rakshitha Motors",
     description:
-      "Book periodic service, repairs, genuine TVS parts, accessories, insurance renewal or washing at Rakshitha Motors.",
+      "Book periodic service, repairs, genuine Hero parts, accessories, insurance renewal or washing at Rakshitha Motors.",
   },
   pickup: {
     title: "Pickup & Drop Service | Rakshitha Motors",
@@ -54,15 +49,15 @@ export const seoPages = {
   exchange: {
     title: "Two-Wheeler Exchange | Rakshitha Motors",
     description:
-      "Share details of your current two-wheeler and explore exchanging it for a new TVS with Rakshitha Motors.",
+      "Share details of your current two-wheeler and explore exchanging it for a new Hero with Rakshitha Motors.",
   },
   about: {
-    title: "About Rakshitha Motors | TVS Dealer",
+    title: "About Rakshitha Motors | Hero Dealer",
     description:
-      "Meet Rakshitha Motors, an authorized TVS Motor Company dealer for vehicle sales, service and genuine parts.",
+      "Meet Rakshitha Motors, an authorized Hero MotoCorp dealer for vehicle sales, service and genuine parts.",
   },
   contact: {
-    title: "Contact Rakshitha Motors | TVS Dealer",
+    title: "Contact Rakshitha Motors | Hero Dealer",
     description:
       "Contact Rakshitha Motors for vehicle enquiries, service bookings, genuine parts and dealership information.",
   },
@@ -96,8 +91,8 @@ export const navItems = [
   { label: "Contact", to: "/contact" },
 ] as const;
 
-export type SitePath = (typeof navItems)[number]["to"] | "/mopeds";
-export type VehicleCategory = "Motorcycles" | "Scooters" | "Electric" | "Mopeds";
+export type SitePath = (typeof navItems)[number]["to"];
+export type VehicleCategory = "Motorcycles" | "Scooters" | "Electric";
 
 export const categoryInfo: Record<VehicleCategory, { image: string; path: SitePath; intro: string; title: string }> = {
   Motorcycles: {
@@ -116,13 +111,7 @@ export const categoryInfo: Record<VehicleCategory, { image: string; path: SitePa
     image: "/images/category-electric.webp",
     path: "/electric",
     title: "Meet your next electric ride.",
-    intro: "Explore electric mobility from TVS and discover a quieter way to move through the city.",
-  },
-  Mopeds: {
-    image: "/images/category-mopeds.webp",
-    path: "/mopeds",
-    title: "A dependable ride for the everyday.",
-    intro: "A dependable, practical ride for workdays, errands and everything in between.",
+    intro: "Explore electric mobility from Hero with Vida and discover a quieter way to move through the city.",
   },
 };
 
@@ -139,143 +128,142 @@ export const vehicles: Array<{
   tagline: string;
   image: string;
   highlights: string[];
+  badge?: string;
 }> = [
   {
-    id: "apache-rtr-series",
-    name: "Apache RTR Series",
+    id: "xtreme-160r-4v",
+    name: "Xtreme 160R 4V",
     category: "Motorcycles",
-    tagline: "A bold companion for the everyday ride.",
+    tagline: "Sharp, sporty and built to turn heads.",
+    image: categoryInfo.Motorcycles.image,
+    highlights: standardHighlights,
+    badge: "New",
+  },
+  {
+    id: "xtreme-125r",
+    name: "Xtreme 125R",
+    category: "Motorcycles",
+    tagline: "Street-fighter style for the daily ride.",
+    image: categoryInfo.Motorcycles.image,
+    highlights: standardHighlights,
+    badge: "Bestseller",
+  },
+  {
+    id: "xpulse-210",
+    name: "Xpulse 210",
+    category: "Motorcycles",
+    tagline: "Made for the road and everything beyond it.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
   },
   {
-    id: "apache-rtr-310",
-    name: "Apache RTR 310",
+    id: "karizma-xmr",
+    name: "Karizma XMR",
     category: "Motorcycles",
-    tagline: "A sharper edge for the roads ahead.",
+    tagline: "The legend, back with a full-faired edge.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
   },
   {
-    id: "apache-rr-310",
-    name: "Apache RR 310",
+    id: "splendor-plus-xtec-2",
+    name: "Splendor+ XTEC 2.0",
     category: "Motorcycles",
-    tagline: "A sport-led silhouette with unmistakable presence.",
+    tagline: "India's favourite commuter, now smarter.",
+    image: categoryInfo.Motorcycles.image,
+    highlights: standardHighlights,
+    badge: "Bestseller",
+  },
+  {
+    id: "super-splendor-xtec",
+    name: "Super Splendor XTEC",
+    category: "Motorcycles",
+    tagline: "A little more power for everyday journeys.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
   },
   {
-    id: "ronin",
-    name: "Ronin",
+    id: "hf-deluxe",
+    name: "HF Deluxe",
     category: "Motorcycles",
-    tagline: "Make every turn your own.",
+    tagline: "Simple, efficient and ready every morning.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
   },
   {
-    id: "raider",
-    name: "Raider",
+    id: "glamour-x",
+    name: "Glamour X",
     category: "Motorcycles",
-    tagline: "Bring a little more energy to the everyday.",
+    tagline: "Style and smart features for the city.",
+    image: categoryInfo.Motorcycles.image,
+    highlights: standardHighlights,
+    badge: "New",
+  },
+  {
+    id: "passion-plus",
+    name: "Passion+",
+    category: "Motorcycles",
+    tagline: "A dependable everyday companion.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
   },
   {
-    id: "radeon",
-    name: "Radeon",
-    category: "Motorcycles",
-    tagline: "A familiar, ready-for-anything kind of ride.",
-    image: categoryInfo.Motorcycles.image,
-    highlights: standardHighlights,
-  },
-  {
-    id: "sport",
-    name: "Sport",
-    category: "Motorcycles",
-    tagline: "Simple, practical and ready for the day.",
-    image: categoryInfo.Motorcycles.image,
-    highlights: standardHighlights,
-  },
-  {
-    id: "ntorq-125",
-    name: "Ntorq 125",
+    id: "destini-125",
+    name: "Destini 125",
     category: "Scooters",
-    tagline: "An expressive scooter for your city rhythm.",
+    tagline: "Premium comfort for family rides.",
     image: categoryInfo.Scooters.image,
     highlights: standardHighlights,
   },
   {
-    id: "ntorq-150",
-    name: "Ntorq 150",
+    id: "xoom-110",
+    name: "Xoom 110",
     category: "Scooters",
-    tagline: "Take the lively route through the everyday.",
+    tagline: "Light, zippy and made for the city.",
     image: categoryInfo.Scooters.image,
     highlights: standardHighlights,
   },
   {
-    id: "jupiter",
-    name: "Jupiter",
+    id: "xoom-125",
+    name: "Xoom 125",
     category: "Scooters",
-    tagline: "Comfort and convenience for daily journeys.",
+    tagline: "Sporty looks with extra punch.",
+    image: categoryInfo.Scooters.image,
+    highlights: standardHighlights,
+    badge: "New",
+  },
+  {
+    id: "xoom-160",
+    name: "Xoom 160",
+    category: "Scooters",
+    tagline: "A maxi-scooter built for bigger adventures.",
+    image: categoryInfo.Scooters.image,
+    highlights: standardHighlights,
+    badge: "New",
+  },
+  {
+    id: "pleasure-plus-xtec",
+    name: "Pleasure+ XTEC",
+    category: "Scooters",
+    tagline: "Easy, stylish and made for everyday ease.",
     image: categoryInfo.Scooters.image,
     highlights: standardHighlights,
   },
   {
-    id: "jupiter-125",
-    name: "Jupiter 125",
-    category: "Scooters",
-    tagline: "A little more room for the things that matter.",
-    image: categoryInfo.Scooters.image,
-    highlights: standardHighlights,
-  },
-  {
-    id: "zest-110",
-    name: "Zest 110",
-    category: "Scooters",
-    tagline: "Light, lively and easy to make your own.",
-    image: categoryInfo.Scooters.image,
-    highlights: standardHighlights,
-  },
-  {
-    id: "iqube",
-    name: "iQube",
+    id: "vida-v2-plus",
+    name: "Vida V2 Plus",
     category: "Electric",
-    tagline: "A thoughtful electric ride for the city.",
+    tagline: "Hero's electric ride for a quieter city.",
     image: categoryInfo.Electric.image,
-    highlights: standardHighlights,
-  },
-  {
-    id: "orbiter",
-    name: "Orbiter",
-    category: "Electric",
-    tagline: "Discover a new perspective on electric mobility.",
-    image: categoryInfo.Electric.image,
-    highlights: standardHighlights,
-  },
-  {
-    id: "tvs-x",
-    name: "TVS X",
-    category: "Electric",
-    tagline: "A distinctive take on the electric ride.",
-    image: categoryInfo.Electric.image,
-    highlights: standardHighlights,
-  },
-  {
-    id: "xl100",
-    name: "XL100",
-    category: "Mopeds",
-    tagline: "A practical partner for everyday work and life.",
-    image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
   },
 ];
 
 export const heroSlides = [
   {
-    eyebrow: "Authorized TVS Motor Company Dealer",
-    title: "Your Trusted TVS Dealer — Sales, Service, Parts & Exchange",
+    eyebrow: "Authorized Hero MotoCorp Dealer",
+    title: "Ride Hero. Ride Proud.",
     description:
-      "Find your next everyday commute, weekend escape or dependable service, all in one place.",
+      "Sales, service, genuine parts and exchange — your trusted Hero dealer, all in one place.",
     image: "/images/rakshitha-hero.webp",
     alt: "Black and red motorcycle outside a contemporary dealership",
     primary: { label: "Book Test Ride", to: "/motorcycles" as SitePath },
@@ -285,7 +273,7 @@ export const heroSlides = [
     eyebrow: "Find your next ride",
     title: "A ride that feels like you.",
     description:
-      "Compare motorcycles, scooters, electric vehicles and mopeds with a team ready to help.",
+      "Compare motorcycles, scooters, and electric vehicles with a team ready to help.",
     image: "/images/category-scooters.webp",
     alt: "Graphite scooter in a bright, minimal setting",
     primary: { label: "Explore Scooters", to: "/scooters" as SitePath },
@@ -304,7 +292,7 @@ export const heroSlides = [
 ] as const;
 
 export const quickActions = [
-  { label: "Buy a vehicle", detail: "Explore the TVS range", to: "/motorcycles" as SitePath, icon: "bike" },
+  { label: "Buy a vehicle", detail: "Explore the Hero range", to: "/motorcycles" as SitePath, icon: "bike" },
   { label: "Book service", detail: "Keep your ride ready", to: "/services" as SitePath, icon: "wrench" },
   { label: "Genuine parts", detail: "Ask about parts & accessories", to: "/services" as SitePath, icon: "settings" },
   { label: "Exchange your bike", detail: "Tell us what you ride", to: "/exchange" as SitePath, icon: "repeat" },
@@ -312,16 +300,32 @@ export const quickActions = [
 ] as const;
 
 export const trustReasons = [
-  { title: "Authorized TVS dealer", description: "A dedicated place to explore the TVS range." },
-  { title: "Genuine TVS parts", description: "Ask our team about genuine parts and accessories." },
+  { title: "Authorized Hero dealer", description: "A dedicated place to explore the full Hero range." },
+  { title: "Genuine Hero parts", description: "Ask our team about genuine parts and accessories." },
   { title: "Trained technicians", description: "Service support from trained technicians." },
-  { title: "Free pickup & drop", description: "Complimentary pickup and drop for service, with availability confirmed for your area." },
+  { title: "Pickup & drop", description: "We collect your vehicle for service and bring it back, with availability confirmed for your area." },
+] as const;
+
+export const offerTicker = [
+  "Authorized Hero MotoCorp Dealer",
+  "Sales · Service · Genuine Parts",
+  "Best value on exchange",
+  "Pickup & drop for service",
+  "Book a test ride today",
+  "Vida electric now available",
+] as const;
+
+export const heroHighlights = [
+  { value: "Sales", label: "New Hero bikes & scooters" },
+  { value: "Service", label: "Trained Hero technicians" },
+  { value: "Exchange", label: "Trade in your old ride" },
+  { value: "Pickup", label: "& drop for service" },
 ] as const;
 
 export const serviceDetails = [
   { title: "Periodic service", description: "Routine care to help keep your two-wheeler ready for the road.", icon: "calendar" },
   { title: "Repairs", description: "Tell us what needs attention and our service team can guide you.", icon: "wrench" },
-  { title: "Genuine parts & accessories", description: "Ask about genuine TVS parts and riding accessories.", icon: "settings" },
+  { title: "Genuine parts & accessories", description: "Ask about genuine Hero parts and riding accessories.", icon: "settings" },
   { title: "Insurance renewal", description: "Get in touch with our team about your renewal requirements.", icon: "shield" },
   { title: "Washing", description: "Request a wash along with your next visit.", icon: "sparkles" },
 ] as const;
@@ -350,14 +354,14 @@ export const pageCopy = {
     quickActionsTitle: "How can we help you today?",
     discoverEyebrow: "Find your fit",
     discoverTitle: "Discover your ride",
-    discoverDescription: "Explore the TVS range and find the right starting point for your next ride.",
-    categories: ["Motorcycles", "Scooters", "Electric", "Mopeds"] as VehicleCategory[],
+    discoverDescription: "Explore the Hero range and find the right starting point for your next ride.",
+    categories: ["Motorcycles", "Scooters", "Electric"] as VehicleCategory[],
     viewAll: "View all models",
     whyEyebrow: "The Rakshitha difference",
     whyTitle: "One place for every part of your ride.",
     exchangeEyebrow: "Your next ride is closer",
     exchangeTitle: "Ready for a change of ride?",
-    exchangeDescription: "Tell us about your current two-wheeler and the TVS model you have in mind.",
+    exchangeDescription: "Tell us about your current two-wheeler and the Hero model you have in mind.",
     exchangeButton: "Explore exchange",
     reviewsEyebrow: "From our customers",
     reviewsTitle: "Good rides make good stories.",
@@ -368,7 +372,7 @@ export const pageCopy = {
     slideLabel: "Show highlight",
   },
   catalog: {
-    eyebrow: "The TVS range",
+    eyebrow: "The Hero range",
     testRide: "Test ride",
     enquire: "Enquire",
     viewDetails: "View details",
@@ -403,31 +407,31 @@ export const pageCopy = {
   },
   exchange: {
     eyebrow: "Make room for a new ride",
-    title: "Exchange your old two-wheeler for a new TVS.",
-    intro: "Share your current vehicle details and the TVS model you’re considering. Our team will follow up about next steps.",
+    title: "Exchange your old two-wheeler for a new Hero.",
+    intro: "Share your current vehicle details and the Hero model you’re considering. Our team will follow up about next steps.",
     pointsTitle: "A clear place to start",
-    points: ["Tell us about your current bike", "Choose a TVS model you’re interested in", "Our team will discuss the next steps"] as string[],
+    points: ["Tell us about your current bike", "Choose a Hero model you’re interested in", "Our team will discuss the next steps"] as string[],
     formTitle: "Start an exchange enquiry",
     formDescription: "Vehicle valuation and exchange terms will be discussed with the dealership team.",
   },
   about: {
     eyebrow: "About the dealership",
     title: "A team for every part of your ride.",
-    intro: "Rakshitha Motors is an authorized TVS Motor Company dealer for vehicle sales, service and genuine parts. We’re here to help you compare models, plan maintenance and explore your next ride.",
+    intro: "Rakshitha Motors is an authorized Hero MotoCorp dealer for vehicle sales, service and genuine parts. We’re here to help you compare models, plan maintenance and explore your next ride.",
     valuesTitle: "Sales, service and genuine parts in one place.",
     galleryTitle: "A little more about us",
     galleryNote: "Dealership photos can be added here.",
     galleryEyebrow: "Inside the dealership",
     values: [
-      { title: "Find your TVS", description: "Compare models and ask our team about availability, variants and test rides." },
-      { title: "Care for your ride", description: "Arrange periodic service, repairs and genuine TVS parts." },
+      { title: "Find your Hero", description: "Compare models and ask our team about availability, variants and test rides." },
+      { title: "Care for your ride", description: "Arrange periodic service, repairs and genuine Hero parts." },
       { title: "Plan your next step", description: "Explore exchange, pickup and drop, and support for your next journey." },
     ],
   },
   contact: {
     eyebrow: "Get in touch",
     title: "We’re here to help.",
-    intro: "Ask us about a TVS vehicle, book a service visit or get in touch with the dealership.",
+    intro: "Ask us about a Hero vehicle, book a service visit or get in touch with the dealership.",
     contactTitle: "Contact details",
     locationTitle: "Visit Rakshitha Motors",
     mapNote: "The exact showroom pin will be added when the address is confirmed.",
@@ -540,7 +544,7 @@ export const leadForms: Record<LeadFormKind, { title: string; button: string; fi
     fields: [
       { name: "name", label: "Your name", type: "text", placeholder: "Full name", required: true, maxLength: 100 },
       { name: "mobile", label: "Mobile number", type: "tel", placeholder: "10-digit mobile number", required: true, maxLength: 10 },
-      { name: "vehicle", label: "Model you’re interested in", type: "select", placeholder: "Select a TVS model", options: vehicleNames, required: true },
+      { name: "vehicle", label: "Model you’re interested in", type: "select", placeholder: "Select a Hero model", options: vehicleNames, required: true },
     ],
   },
   service: {
@@ -575,7 +579,7 @@ export const leadForms: Record<LeadFormKind, { title: string; button: string; fi
       { name: "currentModel", label: "Current bike model", type: "text", placeholder: "Model", required: true, maxLength: 100 },
       { name: "year", label: "Year", type: "number", placeholder: "e.g. 2021", required: true, min: 1900, max: 2099 },
       { name: "km", label: "Kilometres driven", type: "number", placeholder: "e.g. 18000", required: true, min: 0, max: 999999 },
-      { name: "interestedModel", label: "TVS model you’re considering", type: "select", placeholder: "Select a model", options: vehicleNames, required: true },
+      { name: "interestedModel", label: "Hero model you’re considering", type: "select", placeholder: "Select a model", options: vehicleNames, required: true },
     ],
   },
   contact: {

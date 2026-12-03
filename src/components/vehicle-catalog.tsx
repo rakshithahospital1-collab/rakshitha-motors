@@ -22,7 +22,7 @@ export function VehicleCatalog({ category }: { category: VehicleCategory }) {
             </Button>
           </div>
           <div className="catalog-intro__image-wrap">
-            <img src={info.image} alt={`Illustrative TVS ${category.toLowerCase()} vehicle`} />
+            <img src={info.image} alt={`Illustrative Hero ${category.toLowerCase()} vehicle`} />
           </div>
         </div>
       </section>

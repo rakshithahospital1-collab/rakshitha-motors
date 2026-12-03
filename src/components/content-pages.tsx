@@ -120,7 +120,7 @@ export function ExchangePage() {
             {pageCopy.exchange.points.map((point) => <li key={point}><Check aria-hidden="true" />{point}</li>)}
           </ul>
           <Button variant="outline" asChild>
-            <Link to="/motorcycles">Explore TVS motorcycles<ArrowRight aria-hidden="true" /></Link>
+            <Link to="/motorcycles">Explore Hero motorcycles<ArrowRight aria-hidden="true" /></Link>
           </Button>
         </div>
         <div className="exchange-detail__image">
