@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarDays, Camera, Check, Clock3, MapPin, Phone, ShieldCheck, Sparkles, Store, Users, Wrench } from "lucide-react";
+import { ArrowRight, CalendarDays, Camera, Check, FileText, Clock3, MapPin, Phone, ShieldCheck, Sparkles, Store, Users, Wrench } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { EmiCalculator } from "@/components/emi-calculator";
 import { WhatsAppForm } from "@/components/whatsapp-form";
 import {
   categoryInfo,
+  financeInfo,
   galleryPlaceholders,
   pageCopy,
   pickupSteps,
@@ -213,6 +215,57 @@ export function ContactPage() {
             <p>{pageCopy.contact.messageDescription}</p>
           </div>
           <div className="form-panel"><WhatsAppForm kind="contact" /></div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function FinancePage() {
+  return (
+    <>
+      <PageIntro
+        eyebrow="Two-wheeler finance"
+        title="Ride now. Pay in easy EMIs."
+        description="Plan your new Hero with our EMI calculator, check the documents you need, and let our team help with the rest."
+      />
+      <section className="finance-calc page-container">
+        <div className="section-heading reveal">
+          <p className="eyebrow">EMI calculator</p>
+          <h2>See what fits your budget.</h2>
+        </div>
+        <EmiCalculator />
+      </section>
+      <section className="finance-steps">
+        <div className="page-container">
+          <div className="section-heading reveal">
+            <p className="eyebrow">How it works</p>
+            <h2>Four steps to your new Hero.</h2>
+          </div>
+          <ol className="journey">
+            {financeInfo.steps.map((step, index) => (
+              <li className="journey__step reveal" key={step.title}>
+                <span className="journey__num">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="form-band" id="finance-enquiry">
+        <div className="page-container form-band__layout">
+          <div className="form-band__copy">
+            <p className="eyebrow">Documents you’ll need</p>
+            <h2>Keep these handy.</h2>
+            <ul className="doc-list">
+              {financeInfo.documents.map((doc) => (
+                <li key={doc}><FileText aria-hidden="true" />{doc}</li>
+              ))}
+            </ul>
+            <div className="form-trust-note"><ShieldCheck aria-hidden="true" /><span>Exact documents depend on the lender. Our team will confirm what you need.</span></div>
+          </div>
+          <div className="form-panel"><WhatsAppForm kind="finance" /></div>
         </div>
       </section>
     </>

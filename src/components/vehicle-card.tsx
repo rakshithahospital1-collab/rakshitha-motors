@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, MessageCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ export type Vehicle = {
   image: string;
   highlights: string[];
   badge?: string;
+  segment?: string;
 };
 
 export function VehicleCard({ vehicle, compact = false }: { vehicle: Vehicle; compact?: boolean }) {
@@ -46,7 +48,7 @@ export function VehicleCard({ vehicle, compact = false }: { vehicle: Vehicle; co
 
   return (
     <article className={`vehicle-card reveal${compact ? " vehicle-card--compact" : ""}`}>
-      <div className="vehicle-card__image-wrap">
+      <Link to="/models/$modelId" params={{ modelId: vehicle.id }} className="vehicle-card__image-wrap" aria-label={`View ${vehicle.name}`}>
         <img
           className="vehicle-card__image"
           src={vehicle.image}
@@ -55,16 +57,21 @@ export function VehicleCard({ vehicle, compact = false }: { vehicle: Vehicle; co
         />
         <span className="vehicle-card__category">{vehicle.category}</span>
         {vehicle.badge ? <span className="vehicle-card__badge">{vehicle.badge}</span> : null}
-      </div>
+      </Link>
       <div className="vehicle-card__body">
         <div>
-          <h3>{vehicle.name}</h3>
+          {vehicle.segment ? <p className="vehicle-card__segment">{vehicle.segment}</p> : null}
+          <h3>
+            <Link to="/models/$modelId" params={{ modelId: vehicle.id }}>{vehicle.name}</Link>
+          </h3>
           <p>{vehicle.tagline}</p>
         </div>
         <div className="vehicle-card__actions">
-          <Button variant="ghost" size="sm" onClick={() => openDialog("details")}>
-            {pageCopy.catalog.enquire}
-            <ArrowRight aria-hidden="true" />
+          <Button variant="ghost" size="sm" asChild>
+            <Link to="/models/$modelId" params={{ modelId: vehicle.id }}>
+              View details
+              <ArrowRight aria-hidden="true" />
+            </Link>
           </Button>
           <Button variant="outline" size="sm" onClick={() => openDialog("testRide")}>
             {pageCopy.catalog.testRide}

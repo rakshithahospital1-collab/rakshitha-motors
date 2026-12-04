@@ -56,6 +56,11 @@ export const seoPages = {
     description:
       "Meet Rakshitha Motors, an authorized Hero MotoCorp dealer for vehicle sales, service and genuine parts.",
   },
+  finance: {
+    title: "Two-Wheeler Finance & EMI | Rakshitha Motors",
+    description:
+      "Estimate your EMI on a new Hero motorcycle or scooter, check the documents you need and ask Rakshitha Motors about finance options.",
+  },
   contact: {
     title: "Contact Rakshitha Motors | Hero Dealer",
     description:
@@ -83,9 +88,10 @@ export const navItems = [
   { label: "Home", to: "/" },
   { label: "Motorcycles", to: "/motorcycles" },
   { label: "Scooters", to: "/scooters" },
-  { label: "Electric", to: "/electric" },
+  { label: "Vida Electric", to: "/electric" },
   { label: "Services", to: "/services" },
   { label: "Pickup & Drop", to: "/pickup-drop" },
+  { label: "Finance", to: "/finance" },
   { label: "Exchange", to: "/exchange" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
@@ -129,6 +135,9 @@ export const vehicles: Array<{
   image: string;
   highlights: string[];
   badge?: string;
+  segment: string;
+  engine: string;
+  features: string[];
 }> = [
   {
     id: "xtreme-160r-4v",
@@ -137,6 +146,9 @@ export const vehicles: Array<{
     tagline: "Sharp, sporty and built to turn heads.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
+    segment: "Sport naked",
+    engine: "163 cc · 4-valve",
+    features: ["Muscular streetfighter styling", "Digital instrument cluster", "Full LED lighting", "Sporty, upright riding stance"],
     badge: "New",
   },
   {
@@ -146,6 +158,9 @@ export const vehicles: Array<{
     tagline: "Street-fighter style for the daily ride.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
+    segment: "Sporty commuter",
+    engine: "125 cc",
+    features: ["Sharp, sporty design", "Digital instrument cluster", "LED headlamp", "Made for everyday city riding"],
     badge: "Bestseller",
   },
   {
@@ -155,6 +170,9 @@ export const vehicles: Array<{
     tagline: "Made for the road and everything beyond it.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
+    segment: "Adventure",
+    engine: "210 cc",
+    features: ["Long-travel suspension", "Built for on- and off-road", "Tall, commanding riding position", "Adventure-ready design"],
   },
   {
     id: "karizma-xmr",
@@ -163,6 +181,9 @@ export const vehicles: Array<{
     tagline: "The legend, back with a full-faired edge.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
+    segment: "Sport tourer",
+    engine: "210 cc",
+    features: ["Full-faired sporty design", "Digital instrument cluster", "Full LED lighting", "Comfortable for longer rides"],
   },
   {
     id: "splendor-plus-xtec-2",
@@ -171,6 +192,9 @@ export const vehicles: Array<{
     tagline: "India's favourite commuter, now smarter.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
+    segment: "Commuter",
+    engine: "100 cc",
+    features: ["Trusted Splendor reliability", "Digital meter with connectivity features", "Fuel-efficient everyday ride", "Low running costs"],
     badge: "Bestseller",
   },
   {
@@ -180,6 +204,9 @@ export const vehicles: Array<{
     tagline: "A little more power for everyday journeys.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
+    segment: "Commuter",
+    engine: "125 cc",
+    features: ["More power for daily rides", "Digital meter", "Comfortable for two", "Dependable Hero build"],
   },
   {
     id: "hf-deluxe",
@@ -188,6 +215,9 @@ export const vehicles: Array<{
     tagline: "Simple, efficient and ready every morning.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
+    segment: "Entry commuter",
+    engine: "100 cc",
+    features: ["Simple and easy to ride", "Fuel-efficient", "Low maintenance", "Great first motorcycle"],
   },
   {
     id: "glamour-x",
@@ -196,6 +226,9 @@ export const vehicles: Array<{
     tagline: "Style and smart features for the city.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
+    segment: "Premium commuter",
+    engine: "125 cc",
+    features: ["Stylish modern design", "Smart digital features", "Comfortable city ride", "Smooth 125 cc engine"],
     badge: "New",
   },
   {
@@ -205,6 +238,9 @@ export const vehicles: Array<{
     tagline: "A dependable everyday companion.",
     image: categoryInfo.Motorcycles.image,
     highlights: standardHighlights,
+    segment: "Commuter",
+    engine: "100 cc",
+    features: ["Classic, clean styling", "Fuel-efficient", "Comfortable seating", "Dependable daily ride"],
   },
   {
     id: "destini-125",
@@ -213,6 +249,9 @@ export const vehicles: Array<{
     tagline: "Premium comfort for family rides.",
     image: categoryInfo.Scooters.image,
     highlights: standardHighlights,
+    segment: "Family scooter",
+    engine: "125 cc",
+    features: ["Premium styling", "Comfortable family seating", "Practical under-seat storage", "Smooth 125 cc performance"],
   },
   {
     id: "xoom-110",
@@ -221,6 +260,9 @@ export const vehicles: Array<{
     tagline: "Light, zippy and made for the city.",
     image: categoryInfo.Scooters.image,
     highlights: standardHighlights,
+    segment: "City scooter",
+    engine: "110 cc",
+    features: ["Sporty, youthful design", "Light and easy to handle", "LED lighting", "Practical storage"],
   },
   {
     id: "xoom-125",
@@ -229,6 +271,9 @@ export const vehicles: Array<{
     tagline: "Sporty looks with extra punch.",
     image: categoryInfo.Scooters.image,
     highlights: standardHighlights,
+    segment: "Sporty scooter",
+    engine: "125 cc",
+    features: ["Bold sporty styling", "Extra punch over 110 cc", "LED lighting", "Digital console"],
     badge: "New",
   },
   {
@@ -238,6 +283,9 @@ export const vehicles: Array<{
     tagline: "A maxi-scooter built for bigger adventures.",
     image: categoryInfo.Scooters.image,
     highlights: standardHighlights,
+    segment: "Maxi-scooter",
+    engine: "160 cc",
+    features: ["Maxi-scooter styling", "Most powerful Xoom", "Built for longer rides", "Commanding road presence"],
     badge: "New",
   },
   {
@@ -247,6 +295,9 @@ export const vehicles: Array<{
     tagline: "Easy, stylish and made for everyday ease.",
     image: categoryInfo.Scooters.image,
     highlights: standardHighlights,
+    segment: "City scooter",
+    engine: "110 cc",
+    features: ["Light and easy to ride", "Stylish retro-modern look", "Digital meter", "Ideal for daily errands"],
   },
   {
     id: "vida-v2-plus",
@@ -255,8 +306,60 @@ export const vehicles: Array<{
     tagline: "Hero's electric ride for a quieter city.",
     image: categoryInfo.Electric.image,
     highlights: standardHighlights,
+    segment: "Electric scooter",
+    engine: "Battery electric",
+    features: ["Zero tailpipe emissions", "Quiet, smooth ride", "Low running costs", "Connected features"],
   },
 ];
+
+export type VehicleRecord = (typeof vehicles)[number];
+
+export function getVehicle(id: string) {
+  return vehicles.find((vehicle) => vehicle.id === id);
+}
+
+export function getModelMeta(vehicle: VehicleRecord) {
+  const title = `Hero ${vehicle.name} | Rakshitha Motors`;
+  const description = `Explore the Hero ${vehicle.name} (${vehicle.segment}) at Rakshitha Motors. Check on-road price, estimate EMI and book a test ride.`;
+  return [
+    { title },
+    { name: "description", content: description },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:type", content: "website" },
+  ];
+}
+
+export const buyingSteps = [
+  { title: "Pick your Hero", description: "Browse motorcycles, scooters and Vida electric, or ask us what suits your ride." },
+  { title: "Take a test ride", description: "Book a slot and feel the bike on the road before you decide." },
+  { title: "Get your best deal", description: "On-road price, exchange value for your old vehicle and finance options in one conversation." },
+  { title: "Ride home", description: "Paperwork, registration and delivery handled by our team." },
+] as const;
+
+export const homeFaqs = [
+  { q: "Is Rakshitha Motors an authorized Hero dealer?", a: "Yes. Rakshitha Motors is an authorized Hero MotoCorp dealership for vehicle sales, service and genuine parts." },
+  { q: "Can I exchange my old two-wheeler?", a: "Yes. Share your current vehicle's brand, model, year and kilometres on our Exchange page and our team will get back to you with next steps." },
+  { q: "Do you offer pickup and drop for service?", a: "Yes, we offer a pickup and drop facility for service. Availability is confirmed for your area when you book." },
+  { q: "Can I buy on EMI?", a: "Finance options are available. Use our EMI calculator for an estimate and talk to our team for current schemes and eligibility." },
+  { q: "Do you use genuine Hero parts?", a: "Yes. Service is carried out with genuine Hero parts and accessories." },
+] as const;
+
+export const financeInfo = {
+  documents: [
+    "Identity proof (Aadhaar card, PAN card, passport or voter ID)",
+    "Address proof (Aadhaar card, utility bill or rental agreement)",
+    "Income proof (salary slips, bank statement or ITR)",
+    "Passport-size photographs",
+  ],
+  steps: [
+    { title: "Choose your model", description: "Pick the Hero you want and get the on-road price from us." },
+    { title: "Share your details", description: "Tell us your preferred down payment and tenure." },
+    { title: "Quick approval", description: "Our team helps you with the paperwork for approval." },
+    { title: "Ride away", description: "Pay the down payment and take delivery of your Hero." },
+  ],
+  note: "EMI figures are estimates for planning only. Final loan amount, interest rate and tenure depend on the lender and your eligibility.",
+} as const;
 
 export const heroSlides = [
   {
@@ -513,6 +616,12 @@ export const leadSchemas = {
     km: z.string().trim().regex(/^\d{1,6}$/, "Enter kilometres as a number"),
     interestedModel: choiceSchema,
   }),
+  finance: z.object({
+    name: nameSchema,
+    mobile: indianMobileSchema,
+    vehicle: choiceSchema,
+    downPayment: z.string().trim().max(10),
+  }),
   contact: z.object({
     name: nameSchema,
     mobile: indianMobileSchema,
@@ -580,6 +689,16 @@ export const leadForms: Record<LeadFormKind, { title: string; button: string; fi
       { name: "year", label: "Year", type: "number", placeholder: "e.g. 2021", required: true, min: 1900, max: 2099 },
       { name: "km", label: "Kilometres driven", type: "number", placeholder: "e.g. 18000", required: true, min: 0, max: 999999 },
       { name: "interestedModel", label: "Hero model you’re considering", type: "select", placeholder: "Select a model", options: vehicleNames, required: true },
+    ],
+  },
+  finance: {
+    title: "Finance enquiry",
+    button: "Ask about finance",
+    fields: [
+      { name: "name", label: "Your name", type: "text", placeholder: "Full name", required: true, maxLength: 100 },
+      { name: "mobile", label: "Mobile number", type: "tel", placeholder: "10-digit mobile number", required: true, maxLength: 10 },
+      { name: "vehicle", label: "Model you want to finance", type: "select", placeholder: "Select a Hero model", options: vehicleNames, required: true },
+      { name: "downPayment", label: "Down payment you have in mind (₹)", type: "number", placeholder: "e.g. 20000", min: 0, max: 9999999 },
     ],
   },
   contact: {

@@ -14,16 +14,20 @@ import {
   Wrench,
 } from "lucide-react";
 
+import { HeroLogo } from "@/components/brand";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { VehicleCard } from "@/components/vehicle-card";
 import {
+  buyingSteps,
   categoryInfo,
+  homeFaqs,
+  siteInfo,
   heroHighlights,
   heroSlides,
   offerTicker,
   pageCopy,
   quickActions,
-  testimonials,
   trustReasons,
   vehicles,
   type VehicleCategory,
@@ -136,6 +140,23 @@ export function HomePage() {
         </div>
       </section>
 
+
+      <section className="category-showcase page-container" aria-label="Shop by category">
+        {(["Motorcycles", "Scooters", "Electric"] as VehicleCategory[]).map((category) => {
+          const info = categoryInfo[category];
+          const count = vehicles.filter((vehicle) => vehicle.category === category).length;
+          return (
+            <Link to={info.path} className={`category-tile category-tile--${category.toLowerCase()} reveal`} key={category}>
+              <img src={info.image} alt="" loading="lazy" />
+              <span className="category-tile__shade" aria-hidden="true" />
+              <span className="category-tile__count">{count} {count === 1 ? "model" : "models"}</span>
+              <span className="category-tile__title">{category === "Electric" ? "Vida Electric" : category}</span>
+              <span className="category-tile__cta">Explore <ArrowRight aria-hidden="true" /></span>
+            </Link>
+          );
+        })}
+      </section>
+
       <section className="discover-section">
         <div className="page-container">
           <div className="section-heading reveal">
@@ -169,6 +190,33 @@ export function HomePage() {
         </div>
       </section>
 
+
+      <section className="partnership">
+        <div className="partnership__inner page-container">
+          <div className="partnership__logos reveal" aria-label={`Hero MotoCorp and ${siteInfo.name}`}>
+            <div className="partnership__logo partnership__logo--hero"><HeroLogo /></div>
+            <span className="partnership__x" aria-hidden="true">×</span>
+            <div className="partnership__logo partnership__logo--dealer">
+              <span>{siteInfo.name}</span>
+              <small>Authorized Dealer</small>
+            </div>
+          </div>
+          <div className="partnership__copy reveal">
+            <p className="eyebrow">Official Hero partner</p>
+            <h2>The power of Hero. The care of {siteInfo.name}.</h2>
+            <p>
+              {siteInfo.name} is an authorized Hero MotoCorp dealership. That means the full Hero range, genuine Hero parts and
+              Hero-trained technicians, with the personal service of a team that knows your neighbourhood.
+            </p>
+            <div className="partnership__points">
+              <span>Genuine Hero vehicles</span>
+              <span>Hero-standard service</span>
+              <span>Genuine parts &amp; accessories</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="reasons-section page-container">
         <div className="section-heading section-heading--left">
           <p className="eyebrow">{pageCopy.home.whyEyebrow}</p>
@@ -188,6 +236,29 @@ export function HomePage() {
         </div>
       </section>
 
+
+      <section className="journey-section">
+        <div className="page-container">
+          <div className="section-heading reveal">
+            <p className="eyebrow">Buying made simple</p>
+            <h2>From showroom to street in 4 steps.</h2>
+          </div>
+          <ol className="journey">
+            {buyingSteps.map((step, index) => (
+              <li className="journey__step reveal" key={step.title}>
+                <span className="journey__num">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="journey__cta reveal">
+            <Button asChild size="lg"><Link to="/finance">Check your EMI <ArrowRight aria-hidden="true" /></Link></Button>
+            <Button asChild size="lg" variant="outline"><Link to="/exchange">Get exchange value</Link></Button>
+          </div>
+        </div>
+      </section>
+
       <section className="exchange-band">
         <div className="exchange-band__inner page-container">
           <div className="exchange-band__mark"><Repeat2 aria-hidden="true" /></div>
@@ -202,21 +273,22 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="stories-section page-container">
+      {/* Customer stories section hidden until real reviews are added to `testimonials` in src/data/site.ts */}
+
+
+      <section className="faq-section page-container">
         <div className="section-heading reveal">
-          <p className="eyebrow">{pageCopy.home.reviewsEyebrow}</p>
-          <h2>{pageCopy.home.reviewsTitle}</h2>
-          <p>{pageCopy.home.reviewsNote}</p>
+          <p className="eyebrow">Good to know</p>
+          <h2>Questions riders ask us.</h2>
         </div>
-        <div className="stories-grid">
-          {testimonials.map((story, index) => (
-            <figure className="story-card reveal" key={`${story.author}-${index}`}>
-              <span className="story-card__quote" aria-hidden="true">“</span>
-              <blockquote>{story.quote}</blockquote>
-              <figcaption>{story.author}</figcaption>
-            </figure>
+        <Accordion type="single" collapsible className="faq-list reveal">
+          {homeFaqs.map((item, index) => (
+            <AccordionItem value={`faq-${index}`} key={item.q} className="faq-item">
+              <AccordionTrigger className="faq-item__q">{item.q}</AccordionTrigger>
+              <AccordionContent className="faq-item__a">{item.a}</AccordionContent>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
       </section>
 
       <section className="closing-band">

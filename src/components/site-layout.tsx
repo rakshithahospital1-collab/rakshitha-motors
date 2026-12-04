@@ -13,29 +13,10 @@ import {
   Youtube,
 } from "lucide-react";
 
+import { CoBrand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { navItems, pageCopy, siteInfo } from "@/data/site";
 
-function DealerBadge() {
-  const [logoAvailable, setLogoAvailable] = useState(false);
-
-  return (
-    <div className="dealer-badge">
-      <div className="dealer-logo-slot" aria-label="Hero MotoCorp logo">
-        <img
-          className="dealer-logo-slot__image"
-          src={siteInfo.logoPath}
-          alt="Hero MotoCorp logo"
-          hidden={!logoAvailable}
-          onLoad={() => setLogoAvailable(true)}
-          onError={() => setLogoAvailable(false)}
-        />
-        {!logoAvailable ? <span className="dealer-logo-slot__fallback">HERO</span> : null}
-      </div>
-      <span className="dealer-badge__label">Authorized<br />Dealer</span>
-    </div>
-  );
-}
 
 function useScrollReveal() {
   useEffect(() => {
@@ -108,14 +89,10 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
     <>
       <header className="site-header">
         <div className="site-header__inner">
-          <Link to="/" className="brand-lockup" aria-label={`${siteInfo.name} home`}>
-            <span className="brand-lockup__mark" aria-hidden="true">RM</span>
-            <span className="brand-lockup__name">{siteInfo.name}</span>
-          </Link>
-          <DealerBadge />
+          <CoBrand />
 
           <nav className="desktop-nav" aria-label="Main navigation">
-            {navItems.map((item) => (
+            {navItems.filter((item) => item.to !== "/").map((item) => (
               <Link className="desktop-nav__link" key={item.to} to={item.to}>
                 {item.label}
               </Link>
@@ -161,10 +138,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       <footer className="site-footer">
         <div className="site-footer__main page-container">
           <div className="site-footer__brand-column">
-            <Link to="/" className="brand-lockup brand-lockup--footer">
-              <span className="brand-lockup__mark" aria-hidden="true">RM</span>
-              <span className="brand-lockup__name">{siteInfo.name}</span>
-            </Link>
+            <CoBrand variant="footer" />
             <p className="site-footer__descriptor">{siteInfo.descriptor}</p>
             <div className="social-placeholders" aria-label={pageCopy.footer.socialsPending}>
               <span title={pageCopy.footer.socialsPending}><Instagram aria-hidden="true" /></span>
