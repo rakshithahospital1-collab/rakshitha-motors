@@ -1,310 +1,430 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Bike,
-  CalendarDays,
-  ChevronRight,
-  Cog,
-  MapPinned,
-  Repeat2,
-  ShieldCheck,
-  Store,
-  Wrench,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
-import { BrandStar, HeroLogo, RakshithaLogo } from "@/components/brand";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import { VehicleCard } from "@/components/vehicle-card";
-import {
-  buyingSteps,
-  categoryInfo,
-  homeFaqs,
-  siteInfo,
-  heroHighlights,
-  heroSlides,
-  offerTicker,
-  pageCopy,
-  quickActions,
-  trustReasons,
-  vehicles,
-  type VehicleCategory,
-} from "@/data/site";
+import { HeroLogo, RakshithaLogo } from "@/components/brand";
+import { heroSlides, siteInfo, vehicles, type VehicleCategory } from "@/data/site";
 
-const actionIcons = { bike: Bike, wrench: Wrench, settings: Cog, repeat: Repeat2, map: MapPinned };
-const reasonIcons = [Store, ShieldCheck, Wrench, MapPinned];
+const SLIDE_MS = 7000;
 
-export function HomePage() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [activeCategory, setActiveCategory] = useState<VehicleCategory>("Motorcycles");
-  const slide = heroSlides[activeSlide] ?? heroSlides[0];
-  const featuredVehicles = vehicles.filter((vehicle) => vehicle.category === activeCategory).slice(0, 3);
+const helpLinks = [
+  { label: "Buy a vehicle", to: "/motorcycles" },
+  { label: "Book a service", to: "/services" },
+  { label: "Exchange", to: "/exchange" },
+  { label: "Finance", to: "/finance" },
+  { label: "Pickup & drop", to: "/pickup-drop" },
+] as const;
+
+const categoryTiles = [
+  { label: "Motorcycles", to: "/motorcycles", image: "/images/category-motorcycles.webp" },
+  { label: "Scooters", to: "/scooters", image: "/images/category-scooters.webp" },
+  { label: "Vida", to: "/electric", image: "/images/category-electric.webp" },
+] as const;
+
+const benefits = [
+  {
+    title: "Finance your ride",
+    text: "Plan your EMI and let us handle the paperwork.",
+    to: "/finance",
+    tone: "indigo",
+    size: "tall",
+  },
+  {
+    title: "Exchange your old bike",
+    text: "Trade in your two-wheeler towards a new Hero.",
+    to: "/exchange",
+    tone: "orange",
+    size: "short",
+  },
+  {
+    title: "Pickup & drop",
+    text: "We collect your vehicle for service and bring it back.",
+    to: "/pickup-drop",
+    tone: "blue",
+    size: "short",
+  },
+  {
+    title: "Genuine Hero service",
+    text: "Trained technicians and genuine Hero parts.",
+    to: "/services",
+    tone: "night",
+    size: "tall",
+  },
+] as const;
+
+function SectionHead({
+  label,
+  title,
+  action,
+  dark = false,
+}: {
+  label: string;
+  title: string;
+  action?: { label: string; to: string };
+  dark?: boolean;
+}) {
+  return (
+    <div className={`rk-head${dark ? " rk-head--dark" : ""}`}>
+      <div>
+        <p className="rk-label">{label}</p>
+        <h2 className="rk-title">{title}</h2>
+      </div>
+      {action ? (
+        <Link to={action.to} className="rk-btn rk-btn--outline">
+          {action.label}
+          <ArrowUpRight aria-hidden="true" />
+        </Link>
+      ) : null}
+    </div>
+  );
+}
+
+function HeroSlider() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % heroSlides.length);
-    }, 6500);
-    return () => window.clearInterval(timer);
-  }, [activeSlide]);
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => setActive((current) => (current + 1) % heroSlides.length), SLIDE_MS);
+    return () => window.clearTimeout(timer);
+  }, [active, paused]);
 
-  function changeSlide(direction: number) {
-    setActiveSlide((current) => (current + direction + heroSlides.length) % heroSlides.length);
-  }
+  const slide = heroSlides[active] ?? heroSlides[0];
 
   return (
-    <>
-      <section className="hero" aria-roledescription="carousel" aria-label="Rakshitha Motors highlights">
-        <img key={slide.image} className="hero__image" src={slide.image} alt={slide.alt} fetchPriority="high" />
-        <div className="hero__overlay" />
-        <div className="hero__slash" aria-hidden="true" />
-        <BrandStar className="hero__star" />
-        <div className="hero__content page-container" key={activeSlide}>
-          <p className="eyebrow hero__eyebrow">{slide.eyebrow}</p>
-          <h1>{slide.title}</h1>
-          <p className="hero__description">{slide.description}</p>
-          <div className="hero__actions">
-            <Button asChild>
-              <Link to={slide.primary.to}>{slide.primary.label}<ArrowRight aria-hidden="true" /></Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link to={slide.secondary.to}>{slide.secondary.label}</Link>
-            </Button>
-          </div>
-          <div className="hero__controls">
-            <Button variant="outline" size="icon" aria-label={pageCopy.controls.previousSlide} onClick={() => changeSlide(-1)}>
-              <ArrowLeft aria-hidden="true" />
-            </Button>
-            <div className="hero__dots" role="group" aria-label={pageCopy.home.slideControls}>
-              {heroSlides.map((item, index) => (
-                <Button
-                  className={`hero__dot${activeSlide === index ? " hero__dot--active" : ""}`}
-                  key={item.title}
-                  variant="ghost"
-                  size="icon"
-                  aria-label={`${pageCopy.home.slideLabel} ${index + 1}`}
-                  aria-current={activeSlide === index ? "true" : undefined}
-                  onClick={() => setActiveSlide(index)}
-                />
-              ))}
-            </div>
-            <Button variant="outline" size="icon" aria-label={pageCopy.controls.nextSlide} onClick={() => changeSlide(1)}>
-              <ArrowRight aria-hidden="true" />
-            </Button>
-          </div>
-        </div>
-        <div className="hero__side-label" aria-hidden="true">RAKSHITHA MOTORS · HERO</div>
-      </section>
+    <section
+      className="rk-hero"
+      aria-roledescription="carousel"
+      aria-label="Highlights"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {heroSlides.map((item, index) => (
+        <img
+          key={item.image}
+          className={`rk-hero__image${index === active ? " is-active" : ""}`}
+          src={item.image}
+          alt={index === active ? item.alt : ""}
+          aria-hidden={index === active ? undefined : true}
+          fetchPriority={index === 0 ? "high" : "low"}
+        />
+      ))}
+      <div className="rk-hero__shade" aria-hidden="true" />
 
-      <div className="offer-ticker" aria-label="Dealership highlights">
-        <div className="offer-ticker__track">
-          {[...offerTicker, ...offerTicker].map((item, index) => (
-            <span className="offer-ticker__item" key={`${item}-${index}`} aria-hidden={index >= offerTicker.length ? "true" : undefined}>
-              {item}
-            </span>
-          ))}
+      <div className="rk-hero__content rk-container" key={active}>
+        <p className="rk-hero__eyebrow">{slide.eyebrow}</p>
+        <h1 className="rk-hero__title">{slide.title}</h1>
+        <p className="rk-hero__text">{slide.description}</p>
+        <div className="rk-hero__actions">
+          <Link to={slide.primary.to} className="rk-btn rk-btn--ghost">
+            {slide.primary.label}
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+          <Link to={slide.secondary.to} className="rk-hero__link">
+            {slide.secondary.label}
+            <ArrowRight aria-hidden="true" />
+          </Link>
         </div>
       </div>
 
-      <section className="highlight-strip" aria-label="What we offer">
-        <div className="highlight-strip__grid page-container">
-          {heroHighlights.map((item) => (
-            <div className="highlight-strip__item reveal" key={item.value}>
-              <strong>{item.value}</strong>
-              <span>{item.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <div className="rk-hero__thumbs" role="tablist" aria-label="Choose slide">
+        {heroSlides.map((item, index) => (
+          <button
+            key={item.image}
+            type="button"
+            role="tab"
+            aria-selected={index === active}
+            aria-label={`Slide ${index + 1}: ${item.title}`}
+            className={`rk-hero__thumb${index === active ? " is-active" : ""}`}
+            onClick={() => setActive(index)}
+          >
+            <img src={item.image} alt="" loading="lazy" />
+            <span className="rk-hero__thumb-bar" style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }} />
+          </button>
+        ))}
+        <p className="rk-hero__count">
+          <strong>{active + 1}</strong>/{heroSlides.length}
+        </p>
+      </div>
+    </section>
+  );
+}
 
-      <section className="quick-actions page-container" aria-label={pageCopy.home.quickActionsTitle}>
-        <div className="quick-actions__heading">
-          <p className="eyebrow">{pageCopy.home.quickEyebrow}</p>
-          <h2>{pageCopy.home.quickActionsTitle}</h2>
-        </div>
-        <div className="quick-actions__grid">
-          {quickActions.map((action) => {
-            const Icon = actionIcons[action.icon];
-            return (
-              <Link className="quick-action reveal" key={action.label} to={action.to}>
-                <span className="quick-action__icon"><Icon aria-hidden="true" /></span>
-                <span className="quick-action__copy">
-                  <strong>{action.label}</strong>
-                  <small>{action.detail}</small>
-                </span>
-                <ChevronRight className="quick-action__arrow" aria-hidden="true" />
+function HelpBar() {
+  return (
+    <nav className="rk-help" aria-label="How can we help you">
+      <div className="rk-help__inner rk-container">
+        <p className="rk-help__title">How can we help you?</p>
+        <ul>
+          {helpLinks.map((item) => (
+            <li key={item.to}>
+              <Link to={item.to}>
+                {item.label}
+                <ArrowUpRight aria-hidden="true" />
               </Link>
-            );
-          })}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  );
+}
+
+function CategoryTiles() {
+  return (
+    <section className="rk-section rk-section--flush-bottom">
+      <div className="rk-container">
+        <SectionHead label="Our range" title="Discover your Hero" action={{ label: "Explore all models", to: "/motorcycles" }} />
+      </div>
+      <div className="rk-tiles">
+        {categoryTiles.map((tile) => (
+          <Link to={tile.to} className="rk-tile reveal" key={tile.label}>
+            <img src={tile.image} alt="" loading="lazy" />
+            <span className="rk-tile__shade" aria-hidden="true" />
+            <span className="rk-tile__label">{tile.label}</span>
+            <span className="rk-tile__go" aria-hidden="true">
+              <ArrowUpRight />
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const finderTabs: { key: VehicleCategory; label: string }[] = [
+  { key: "Motorcycles", label: "Motorcycles" },
+  { key: "Scooters", label: "Scooters" },
+  { key: "Electric", label: "Vida" },
+];
+
+function FindYourRide() {
+  const [category, setCategory] = useState<VehicleCategory>("Motorcycles");
+  const list = vehicles.filter((vehicle) => vehicle.category === category);
+  const [index, setIndex] = useState(0);
+  const current = list[index] ?? list[0];
+
+  function pick(next: VehicleCategory) {
+    setCategory(next);
+    setIndex(0);
+  }
+
+  function step(direction: number) {
+    setIndex((value) => (value + direction + list.length) % list.length);
+  }
+
+  return (
+    <section className="rk-section">
+      <div className="rk-container">
+        <div className="rk-finder reveal">
+          <div className="rk-finder__side">
+            <h2 className="rk-finder__title">Find your ride</h2>
+            <div className="rk-finder__tabs" role="tablist" aria-label="Vehicle type">
+              {finderTabs.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={category === tab.key}
+                  className={category === tab.key ? "is-active" : ""}
+                  onClick={() => pick(tab.key)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <ul className="rk-finder__list">
+              {list.map((vehicle, itemIndex) => (
+                <li key={vehicle.id}>
+                  <button type="button" className={itemIndex === index ? "is-active" : ""} onClick={() => setIndex(itemIndex)}>
+                    <span>{vehicle.name}</span>
+                    <small>{vehicle.engine}</small>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {current ? (
+            <div className="rk-finder__stage" key={current.id}>
+              <p className="rk-finder__segment">{current.segment}</p>
+              <h3 className="rk-finder__name">{current.name}</h3>
+              <img className="rk-finder__bike" src={current.cutout} alt={`Illustrative image for ${current.name}`} />
+              <div className="rk-finder__foot">
+                <div className="rk-finder__nav">
+                  <button type="button" onClick={() => step(-1)} aria-label="Previous model">
+                    <ArrowLeft />
+                  </button>
+                  <span>
+                    {String(index + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")}
+                  </span>
+                  <button type="button" onClick={() => step(1)} aria-label="Next model">
+                    <ArrowRight />
+                  </button>
+                </div>
+                <div className="rk-finder__cta">
+                  <Link to="/models/$modelId" params={{ modelId: current.id }} className="rk-btn rk-btn--solid">
+                    Explore
+                    <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                  <Link to="/models/$modelId" params={{ modelId: current.id }} hash="test-ride" className="rk-btn rk-btn--ghost">
+                    Test ride
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ) : null}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-
-      <section className="category-showcase page-container" aria-label="Shop by category">
-        {(["Motorcycles", "Scooters", "Electric"] as VehicleCategory[]).map((category) => {
-          const info = categoryInfo[category];
-          const count = vehicles.filter((vehicle) => vehicle.category === category).length;
-          return (
-            <Link to={info.path} className={`category-tile category-tile--${category.toLowerCase()} reveal`} key={category}>
-              <img src={info.image} alt="" loading="lazy" />
-              <span className="category-tile__shade" aria-hidden="true" />
-              <span className="category-tile__count">{count} {count === 1 ? "model" : "models"}</span>
-              <span className="category-tile__title">{category === "Electric" ? "Vida Electric" : category}</span>
-              <span className="category-tile__cta">Explore <ArrowRight aria-hidden="true" /></span>
+function Benefits() {
+  return (
+    <section className="rk-section rk-section--soft">
+      <div className="rk-container">
+        <SectionHead label="Beyond the showroom" title="Make the most of Rakshitha Motors" />
+        <div className="rk-bento">
+          {benefits.map((item) => (
+            <Link to={item.to} key={item.title} className={`rk-bento__card rk-bento__card--${item.tone} rk-bento__card--${item.size} reveal`}>
+              <span className="rk-bento__mark" aria-hidden="true" />
+              <span className="rk-bento__body">
+                <strong>{item.title}</strong>
+                <span>{item.text}</span>
+              </span>
+              <span className="rk-bento__more">
+                Know more
+                <ArrowUpRight aria-hidden="true" />
+              </span>
             </Link>
-          );
-        })}
-      </section>
-
-      <section className="discover-section">
-        <div className="page-container">
-          <div className="section-heading reveal">
-            <p className="eyebrow">{pageCopy.home.discoverEyebrow}</p>
-            <h2>{pageCopy.home.discoverTitle}</h2>
-            <p>{pageCopy.home.discoverDescription}</p>
-          </div>
-          <div className="category-tabs" role="tablist" aria-label={pageCopy.home.discoverTitle}>
-            {pageCopy.home.categories.map((category) => (
-              <Button
-                key={category}
-                variant={activeCategory === category ? "default" : "outline"}
-                role="tab"
-                aria-selected={activeCategory === category}
-                onClick={() => setActiveCategory(category)}
-              >
-                {category}
-              </Button>
-            ))}
-          </div>
-          <div className="vehicle-grid vehicle-grid--featured" role="tabpanel">
-            {featuredVehicles.map((vehicle) => <VehicleCard key={vehicle.id} vehicle={vehicle} compact />)}
-          </div>
-          <div className="section-link-row">
-            <Button variant="link" asChild>
-              <Link to={categoryInfo[activeCategory].path}>
-                {pageCopy.home.viewAll}<ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-
-      <section className="partnership">
-        <BrandStar className="partnership__star" />
-        <div className="partnership__inner page-container">
-          <div className="partnership__logos reveal" aria-label={`${siteInfo.name} and Hero MotoCorp`}>
-            <div className="partnership__logo partnership__logo--dealer">
-              <RakshithaLogo tone="color" />
-              <small>Motors</small>
-            </div>
-            <span className="partnership__x" aria-hidden="true">×</span>
-            <div className="partnership__logo partnership__logo--hero">
-              <HeroLogo />
-              <small>Authorized dealer</small>
-            </div>
-          </div>
-          <div className="partnership__copy reveal">
-            <p className="eyebrow">Rakshitha × Hero MotoCorp</p>
-            <h2>The power of Hero. The care of {siteInfo.name}.</h2>
-            <p>
-              {siteInfo.name} is an authorized Hero MotoCorp dealership. That means the full Hero range, genuine Hero parts and
-              Hero-trained technicians, with the personal service of a team that knows your neighbourhood.
-            </p>
-            <div className="partnership__points">
-              <span>Genuine Hero vehicles</span>
-              <span>Hero-standard service</span>
-              <span>Genuine parts &amp; accessories</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="reasons-section page-container">
-        <div className="section-heading section-heading--left">
-          <p className="eyebrow">{pageCopy.home.whyEyebrow}</p>
-          <h2>{pageCopy.home.whyTitle}</h2>
-        </div>
-        <div className="reasons-grid">
-          {trustReasons.map((reason, index) => {
-            const Icon = reasonIcons[index] ?? Wrench;
-            return (
-              <article className="reason-item reveal" key={reason.title}>
-                <Icon aria-hidden="true" />
-                <h3>{reason.title}</h3>
-                <p>{reason.description}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-
-      <section className="journey-section">
-        <div className="page-container">
-          <div className="section-heading reveal">
-            <p className="eyebrow">Buying made simple</p>
-            <h2>From showroom to street in 4 steps.</h2>
-          </div>
-          <ol className="journey">
-            {buyingSteps.map((step, index) => (
-              <li className="journey__step reveal" key={step.title}>
-                <span className="journey__num">{String(index + 1).padStart(2, "0")}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="journey__cta reveal">
-            <Button asChild size="lg"><Link to="/finance">Check your EMI <ArrowRight aria-hidden="true" /></Link></Button>
-            <Button asChild size="lg" variant="outline"><Link to="/exchange">Get exchange value</Link></Button>
-          </div>
-        </div>
-      </section>
-
-      <section className="exchange-band">
-        <div className="exchange-band__inner page-container">
-          <div className="exchange-band__mark"><Repeat2 aria-hidden="true" /></div>
-          <div className="exchange-band__copy reveal">
-            <p className="eyebrow">{pageCopy.home.exchangeEyebrow}</p>
-            <h2>{pageCopy.home.exchangeTitle}</h2>
-            <p>{pageCopy.home.exchangeDescription}</p>
-          </div>
-          <Button variant="outline" asChild>
-            <Link to="/exchange">{pageCopy.home.exchangeButton}<ArrowRight aria-hidden="true" /></Link>
-          </Button>
-        </div>
-      </section>
-
-      {/* Customer stories section hidden until real reviews are added to `testimonials` in src/data/site.ts */}
-
-
-      <section className="faq-section page-container">
-        <div className="section-heading reveal">
-          <p className="eyebrow">Good to know</p>
-          <h2>Questions riders ask us.</h2>
-        </div>
-        <Accordion type="single" collapsible className="faq-list reveal">
-          {homeFaqs.map((item, index) => (
-            <AccordionItem value={`faq-${index}`} key={item.q} className="faq-item">
-              <AccordionTrigger className="faq-item__q">{item.q}</AccordionTrigger>
-              <AccordionContent className="faq-item__a">{item.a}</AccordionContent>
-            </AccordionItem>
           ))}
-        </Accordion>
-      </section>
-
-      <section className="closing-band">
-        <div className="closing-band__inner page-container">
-          <div className="closing-band__icon"><CalendarDays aria-hidden="true" /></div>
-          <h2>{pageCopy.home.closingTitle}</h2>
-          <Button variant="secondary" asChild>
-            <Link to="/contact">{pageCopy.home.closingButton}<ArrowRight aria-hidden="true" /></Link>
-          </Button>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
+
+function ModelCarousel() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  function scroll(direction: number) {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: "smooth" });
+  }
+
+  function onScroll() {
+    const track = trackRef.current;
+    if (!track) return;
+    const max = track.scrollWidth - track.clientWidth;
+    setProgress(max > 0 ? track.scrollLeft / max : 0);
+  }
+
+  return (
+    <section className="rk-section">
+      <div className="rk-container">
+        <SectionHead label="Popular at Rakshitha" title="Rides our customers love" />
+      </div>
+      <div className="rk-carousel">
+        <div className="rk-carousel__track rk-container" ref={trackRef} onScroll={onScroll}>
+          {vehicles.map((vehicle) => (
+            <Link to="/models/$modelId" params={{ modelId: vehicle.id }} className="rk-product" key={vehicle.id}>
+              <span className="rk-product__media">
+                <img src={vehicle.cutout} alt="" loading="lazy" />
+              </span>
+              <span className="rk-product__meta">{vehicle.segment}</span>
+              <span className="rk-product__name">{vehicle.name}</span>
+              <span className="rk-product__foot">
+                <span>Ask for on-road price</span>
+                <ArrowUpRight aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+      <div className="rk-container rk-carousel__controls">
+        <Link to="/motorcycles" className="rk-btn rk-btn--outline rk-btn--lg">
+          Explore all models
+        </Link>
+        <div className="rk-carousel__nav">
+          <button type="button" onClick={() => scroll(-1)} aria-label="Scroll left" disabled={progress <= 0.01}>
+            <ArrowLeft />
+          </button>
+          <span className="rk-carousel__progress" aria-hidden="true">
+            <span style={{ transform: `scaleX(${0.2 + progress * 0.8})` }} />
+          </span>
+          <button type="button" onClick={() => scroll(1)} aria-label="Scroll right" disabled={progress >= 0.99}>
+            <ArrowRight />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function DealerSection() {
+  const phone = siteInfo.phone || "Phone number to be added";
+  const address = siteInfo.address || "Showroom address to be added";
+  return (
+    <section className="rk-section rk-section--soft">
+      <div className="rk-container rk-dealer">
+        <div className="rk-dealer__copy reveal">
+          <p className="rk-label">Visit us</p>
+          <h2 className="rk-title">Your Hero dealership, close to home.</h2>
+          <p className="rk-dealer__text">
+            {siteInfo.name} is an authorized Hero MotoCorp dealer. Walk in to see the range, take a test ride, service your
+            vehicle with genuine Hero parts, or talk to us about exchange and finance.
+          </p>
+          <ul className="rk-dealer__list">
+            <li><MapPin aria-hidden="true" />{address}</li>
+            <li><Phone aria-hidden="true" />{phone}</li>
+            <li><Mail aria-hidden="true" />{siteInfo.email}</li>
+          </ul>
+          <div className="rk-dealer__actions">
+            <Link to="/contact" className="rk-btn rk-btn--solid">
+              Get directions
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <Link to="/about" className="rk-btn rk-btn--outline">
+              About us
+            </Link>
+          </div>
+        </div>
+        <div className="rk-dealer__card reveal">
+          <div className="rk-dealer__brand">
+            <RakshithaLogo tone="color" />
+            <span>Motors</span>
+          </div>
+          <div className="rk-dealer__sep">
+            <span>Authorized dealer of</span>
+          </div>
+          <div className="rk-dealer__hero">
+            <HeroLogo />
+          </div>
+          <ul className="rk-dealer__chips">
+            <li>Sales</li>
+            <li>Service</li>
+            <li>Genuine parts</li>
+            <li>Exchange</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomePage() {
+  return (
+    <>
+      <HeroSlider />
+      <HelpBar />
+      <CategoryTiles />
+      <FindYourRide />
+      <Benefits />
+      <ModelCarousel />
+      <DealerSection />
     </>
   );
 }

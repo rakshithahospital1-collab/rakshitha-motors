@@ -53,7 +53,7 @@ export function ModelPage({ vehicle }: { vehicle: VehicleRecord }) {
           </div>
           <div className="model-hero__visual">
             {vehicle.badge ? <span className="model-hero__badge">{vehicle.badge}</span> : null}
-            <img src={vehicle.image} alt={`Illustrative ${vehicle.category.toLowerCase()} image`} />
+            <img src={vehicle.cutout} alt={`Illustrative ${vehicle.category.toLowerCase()} image`} />
           </div>
         </div>
         <div className="spec-strip page-container">
@@ -120,7 +120,7 @@ export function ModelPage({ vehicle }: { vehicle: VehicleRecord }) {
                 <Link to={category.path}>View all {categoryLabel.toLowerCase()} <ArrowRight aria-hidden="true" /></Link>
               </Button>
             </div>
-            <div className="vehicle-grid">
+            <div className="rk-grid">
               {related.map((item) => (
                 <VehicleCard key={item.id} vehicle={item} />
               ))}

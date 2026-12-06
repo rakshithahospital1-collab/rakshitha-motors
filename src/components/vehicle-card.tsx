@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, MessageCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +22,7 @@ export type Vehicle = {
   highlights: string[];
   badge?: string;
   segment?: string;
+  cutout?: string;
 };
 
 export function VehicleCard({ vehicle, compact = false }: { vehicle: Vehicle; compact?: boolean }) {
@@ -47,36 +48,27 @@ export function VehicleCard({ vehicle, compact = false }: { vehicle: Vehicle; co
   }
 
   return (
-    <article className={`vehicle-card reveal${compact ? " vehicle-card--compact" : ""}`}>
-      <Link to="/models/$modelId" params={{ modelId: vehicle.id }} className="vehicle-card__image-wrap" aria-label={`View ${vehicle.name}`}>
-        <img
-          className="vehicle-card__image"
-          src={vehicle.image}
-          alt={`Illustrative ${vehicle.category.toLowerCase()} vehicle`}
-          loading="lazy"
-        />
-        <span className="vehicle-card__category">{vehicle.category}</span>
-        {vehicle.badge ? <span className="vehicle-card__badge">{vehicle.badge}</span> : null}
+    <article className={`rk-card reveal${compact ? " rk-card--compact" : ""}`}>
+      <Link to="/models/$modelId" params={{ modelId: vehicle.id }} className="rk-card__media" aria-label={`View ${vehicle.name}`}>
+        <img src={vehicle.cutout ?? vehicle.image} alt={`Illustrative ${vehicle.category.toLowerCase()} image`} loading="lazy" />
+        {vehicle.badge ? <span className="rk-card__badge">{vehicle.badge}</span> : null}
       </Link>
-      <div className="vehicle-card__body">
-        <div>
-          {vehicle.segment ? <p className="vehicle-card__segment">{vehicle.segment}</p> : null}
-          <h3>
-            <Link to="/models/$modelId" params={{ modelId: vehicle.id }}>{vehicle.name}</Link>
-          </h3>
-          <p>{vehicle.tagline}</p>
-        </div>
-        <div className="vehicle-card__actions">
-          <Button variant="ghost" size="sm" asChild>
-            <Link to="/models/$modelId" params={{ modelId: vehicle.id }}>
-              View details
-              <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
-          <Button variant="outline" size="sm" onClick={() => openDialog("testRide")}>
-            {pageCopy.catalog.testRide}
-          </Button>
-        </div>
+      <div className="rk-card__body">
+        {vehicle.segment ? <p className="rk-card__meta">{vehicle.segment}</p> : null}
+        <h3 className="rk-card__name">
+          <Link to="/models/$modelId" params={{ modelId: vehicle.id }}>{vehicle.name}</Link>
+        </h3>
+        <p className="rk-card__text">{vehicle.tagline}</p>
+      </div>
+      <div className="rk-card__foot">
+        <Link to="/models/$modelId" params={{ modelId: vehicle.id }} className="rk-card__link">
+          Explore
+          <ArrowUpRight aria-hidden="true" />
+        </Link>
+        <button type="button" className="rk-card__ride" onClick={() => openDialog("testRide")}>
+          {pageCopy.catalog.testRide}
+          <ArrowRight aria-hidden="true" />
+        </button>
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>

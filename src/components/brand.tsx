@@ -41,7 +41,7 @@ export function CoBrand({ variant = "header" }: { variant?: "header" | "footer" 
   return (
     <Link to="/" className={`co-brand co-brand--${variant}`} aria-label={`${siteInfo.name}, authorized Hero MotoCorp dealer — home`}>
       <span className="co-brand__main">
-        <RakshithaLogo />
+        <RakshithaLogo tone={variant === "header" ? "color" : "light"} />
         <span className="co-brand__motors">Motors</span>
       </span>
       <span className="co-brand__divider" aria-hidden="true" />

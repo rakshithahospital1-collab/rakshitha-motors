@@ -80,14 +80,22 @@ function MobileActionBar() {
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useScrollReveal();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const addressText = siteInfo.address || pageCopy.footer.addressPending;
   const mapSearch = siteInfo.address || siteInfo.name;
   const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapSearch)}`;
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header rk-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="site-header__inner">
           <CoBrand />
 
@@ -135,45 +143,53 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
       <main>{children}</main>
 
-      <footer className="site-footer">
-        <div className="site-footer__main page-container">
-          <div className="site-footer__brand-column">
-            <CoBrand variant="footer" />
-            <p className="site-footer__descriptor">{siteInfo.descriptor}</p>
-            <div className="social-placeholders" aria-label={pageCopy.footer.socialsPending}>
-              <span title={pageCopy.footer.socialsPending}><Instagram aria-hidden="true" /></span>
-              <span title={pageCopy.footer.socialsPending}><Facebook aria-hidden="true" /></span>
-              <span title={pageCopy.footer.socialsPending}><Youtube aria-hidden="true" /></span>
-            </div>
+      <footer className="rk-footer">
+        <div className="rk-footer__bar" aria-hidden="true" />
+        <div className="rk-container rk-footer__top">
+          <CoBrand variant="footer" />
+          <div className="rk-footer__social" aria-label={pageCopy.footer.socialsPending}>
+            <span title={pageCopy.footer.socialsPending}><Instagram aria-hidden="true" /></span>
+            <span title={pageCopy.footer.socialsPending}><Facebook aria-hidden="true" /></span>
+            <span title={pageCopy.footer.socialsPending}><Youtube aria-hidden="true" /></span>
           </div>
-
-          <div className="site-footer__column">
-            <h2>{pageCopy.footer.addressLabel}</h2>
-            <a className="footer-detail" href={mapLink} target="_blank" rel="noreferrer">
+        </div>
+        <div className="rk-container rk-footer__cols">
+          <div>
+            <h2>Vehicles</h2>
+            <Link to="/motorcycles">Motorcycles</Link>
+            <Link to="/scooters">Scooters</Link>
+            <Link to="/electric">Vida electric</Link>
+          </div>
+          <div>
+            <h2>Ownership</h2>
+            <Link to="/services">Book a service</Link>
+            <Link to="/pickup-drop">Pickup &amp; drop</Link>
+            <Link to="/exchange">Exchange</Link>
+            <Link to="/finance">Finance &amp; EMI</Link>
+          </div>
+          <div>
+            <h2>Dealership</h2>
+            <Link to="/about">About us</Link>
+            <Link to="/contact">Contact us</Link>
+            <Link to="/contact">Find us</Link>
+          </div>
+          <div>
+            <h2>Reach us</h2>
+            <a className="rk-footer__detail" href={mapLink} target="_blank" rel="noreferrer">
               <MapPin aria-hidden="true" />
               <span>{addressText}</span>
             </a>
-            <p className="footer-detail"><Phone aria-hidden="true" /><span>{siteInfo.phone || pageCopy.footer.phonePending}</span></p>
-            <a className="footer-detail" href={`mailto:${siteInfo.email}`}>
+            <p className="rk-footer__detail"><Phone aria-hidden="true" /><span>{siteInfo.phone || pageCopy.footer.phonePending}</span></p>
+            <a className="rk-footer__detail" href={`mailto:${siteInfo.email}`}>
               <Mail aria-hidden="true" />
               <span>{siteInfo.email}</span>
             </a>
-          </div>
-
-          <div className="site-footer__column">
-            <h2>{pageCopy.footer.hoursLabel}</h2>
-            <p>{siteInfo.hours || pageCopy.footer.hoursPending}</p>
-            <h2 className="site-footer__subheading">{pageCopy.footer.linksLabel}</h2>
-            <div className="footer-links">
-              {navItems.slice(0, 5).map((item) => (
-                <Link key={item.to} to={item.to}>{item.label}</Link>
-              ))}
-            </div>
+            <p className="rk-footer__detail rk-footer__detail--plain"><span>{siteInfo.hours || pageCopy.footer.hoursPending}</span></p>
           </div>
         </div>
-        <div className="site-footer__legal page-container">
+        <div className="rk-container rk-footer__legal">
           <p>{siteInfo.disclaimer}</p>
-          <span>{siteInfo.domain}</span>
+          <span>© {new Date().getFullYear()} {siteInfo.name}</span>
         </div>
       </footer>
 
@@ -181,18 +197,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         <a className="whatsapp-float" href={whatsappHref() ?? undefined} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
           <MessageCircle aria-hidden="true" />
         </a>
-      ) : (
-        <Button
-          className="whatsapp-float"
-          variant="outline"
-          size="icon"
-          disabled
-          title={pageCopy.controls.whatsappPending}
-          aria-label={pageCopy.controls.whatsappPending}
-        >
-          <MessageCircle aria-hidden="true" />
-        </Button>
-      )}
+      ) : null}
 
       <MobileActionBar />
     </>
