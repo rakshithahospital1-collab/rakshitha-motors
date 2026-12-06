@@ -3832,3 +3832,627 @@ a.whatsapp-float {
     margin-left: auto;
   }
 }
+
+/* ==========================================================================
+ * RAKSHITHA BRAND LAYER
+ * Official Rakshitha colours: indigo #413E8D, orange #F09437, sky blue #1C8BC9, red #EA4A3E.
+ * Deep indigo night backgrounds, orange as the action colour, blue + red as accents.
+ * ========================================================================== */
+
+:root {
+  --rk-indigo: #413e8d;
+  --rk-indigo-deep: #2b2870;
+  --rk-night: #12103a;
+  --rk-night-2: #1b1950;
+  --rk-orange: #f09437;
+  --rk-orange-deep: #e0752a;
+  --rk-blue: #1c8bc9;
+  --rk-blue-light: #6ec1f0;
+  --rk-red: #ea4a3e;
+  --rk-bar: linear-gradient(90deg, var(--rk-orange) 0 25%, var(--rk-indigo) 25% 50%, var(--rk-blue) 50% 75%, var(--rk-red) 75% 100%);
+
+  --background: #ffffff;
+  --foreground: #1a1846;
+  --card-foreground: #1a1846;
+  --popover-foreground: #1a1846;
+  --primary: var(--rk-orange);
+  --primary-foreground: var(--rk-night);
+  --secondary: var(--rk-indigo);
+  --secondary-foreground: #ffffff;
+  --muted-foreground: #5d5b80;
+  --ring: var(--rk-orange);
+  --border: #e3e2f0;
+  --input: #dcdbec;
+
+  --brand-red: var(--rk-orange);
+  --brand-red-deep: var(--rk-red);
+  --brand-red-bright: var(--rk-orange);
+  --brand-navy: var(--rk-indigo-deep);
+  --brand-black: var(--rk-night);
+  --brand-ink: var(--rk-night-2);
+  --brand-gold: var(--rk-blue-light);
+  --surface-cool: #f4f4fb;
+  --shadow-soft: 0 18px 44px rgba(43, 40, 112, 0.14);
+  --shadow-red: 0 16px 44px rgba(240, 148, 55, 0.38);
+}
+
+/* Text that sits on the orange accent must be dark for contrast */
+.offer-ticker,
+.vehicle-card__badge,
+.category-tile__count,
+.journey__num,
+.mobile-action-bar a.mobile-action-bar__primary,
+.vehicle-card__actions > button:last-child,
+.closing-band .button,
+.closing-band button,
+.closing-band__inner > a,
+.model-hero__actions > a:first-child,
+.hero__actions > a:first-child,
+.hero__actions > button:first-child,
+.header-cta,
+.mobile-nav__cta {
+  color: var(--rk-night);
+}
+
+.vehicle-card__actions > button:last-child:hover {
+  background: #ffa955;
+  color: var(--rk-night);
+}
+
+/* ---------- Four-colour brand bar motif ---------- */
+.site-header::after {
+  background: var(--rk-bar);
+  height: 4px;
+}
+
+.site-footer {
+  border-top: 0;
+  position: relative;
+}
+
+.site-footer::before {
+  background: var(--rk-bar);
+  content: "";
+  height: 5px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.vehicle-card::after,
+.category-tile::after {
+  background: var(--rk-bar);
+}
+
+/* ---------- Header lockup ---------- */
+.co-brand {
+  gap: 16px;
+}
+
+.co-brand__main {
+  display: grid;
+  justify-items: end;
+  line-height: 1;
+}
+
+.rakshitha-logo {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+
+.co-brand__motors {
+  color: var(--rk-orange);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+
+.co-brand__divider {
+  height: 40px;
+}
+
+.co-brand__dealer {
+  gap: 3px;
+}
+
+.co-brand__label {
+  color: var(--rk-blue-light);
+}
+
+.hero-logo {
+  background: transparent;
+  height: auto;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.hero-logo--image {
+  background: #ffffff;
+  border-radius: 4px;
+  height: 28px;
+  padding: 3px 8px;
+}
+
+.hero-logo__fallback {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.co-brand--footer .rakshitha-logo {
+  height: 40px;
+}
+
+.co-brand--footer .hero-logo {
+  height: auto;
+}
+
+@media (max-width: 1180px) and (min-width: 1081px) {
+  .co-brand__divider,
+  .co-brand__dealer {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .rakshitha-logo {
+    height: 26px;
+  }
+
+  .co-brand__motors {
+    font-size: 0.64rem;
+  }
+
+  .co-brand {
+    gap: 10px;
+  }
+
+  .co-brand__divider {
+    height: 32px;
+  }
+
+  .co-brand__label {
+    font-size: 0.52rem;
+  }
+
+  .hero-logo__fallback {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .co-brand__divider,
+  .co-brand__dealer {
+    display: none;
+  }
+}
+
+/* ---------- Navigation ---------- */
+.desktop-nav__link:hover,
+.desktop-nav__link[data-status="active"] {
+  box-shadow: inset 0 -3px 0 var(--rk-orange);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--rk-night);
+}
+
+.hero__overlay {
+  background:
+    linear-gradient(90deg, var(--rk-night) 0%, rgba(18, 16, 58, 0.93) 30%, rgba(18, 16, 58, 0.55) 52%, rgba(18, 16, 58, 0) 78%),
+    linear-gradient(0deg, rgba(18, 16, 58, 0.75) 0%, transparent 35%);
+}
+
+.hero__slash::before {
+  background: var(--rk-orange);
+}
+
+.hero__slash::after {
+  background: var(--rk-blue);
+  opacity: 0.9;
+}
+
+.hero__star {
+  bottom: 70px;
+  height: 120px;
+  left: 44%;
+  opacity: 0.95;
+  position: absolute;
+  width: 120px;
+  z-index: 1;
+  animation: star-spin 18s linear infinite;
+}
+
+.hero__eyebrow {
+  background: var(--rk-orange);
+  color: var(--rk-night);
+}
+
+.hero__content h1 {
+  color: #ffffff;
+}
+
+.closing-band h2,
+.closing-band__inner h2,
+.exchange-band h2 {
+  color: #ffffff;
+}
+
+/* ---------- Ticker + highlight strip ---------- */
+.offer-ticker {
+  background: linear-gradient(90deg, var(--rk-orange), #f6a85a 50%, var(--rk-orange));
+}
+
+.offer-ticker__item::after {
+  background: var(--rk-indigo);
+}
+
+.highlight-strip {
+  background: var(--rk-night);
+}
+
+.highlight-strip__item:nth-child(1) { border-left-color: var(--rk-orange); }
+.highlight-strip__item:nth-child(2) { border-left-color: var(--rk-blue); }
+.highlight-strip__item:nth-child(3) { border-left-color: var(--rk-red); }
+.highlight-strip__item:nth-child(4) { border-left-color: #8a86e0; }
+
+/* ---------- Light sections ---------- */
+.eyebrow {
+  color: var(--rk-blue);
+}
+
+.quick-actions__heading h2,
+.section-heading h2,
+.reasons-section h2,
+.faq-section h2 {
+  color: var(--rk-indigo-deep);
+}
+
+.quick-action__icon {
+  background: linear-gradient(135deg, var(--rk-indigo), var(--rk-blue));
+}
+
+.quick-action:hover {
+  background: var(--rk-indigo);
+  border-color: var(--rk-indigo);
+  box-shadow: 0 18px 40px rgba(65, 62, 141, 0.35);
+}
+
+.quick-action:hover .quick-action__icon {
+  background: var(--rk-orange);
+  color: var(--rk-night);
+}
+
+.reason-item:nth-child(4n + 1) > svg { background: linear-gradient(135deg, var(--rk-orange), var(--rk-orange-deep)); box-shadow: 0 12px 28px rgba(240, 148, 55, 0.35); }
+.reason-item:nth-child(4n + 2) > svg { background: linear-gradient(135deg, var(--rk-indigo), #5a56b8); box-shadow: 0 12px 28px rgba(65, 62, 141, 0.35); }
+.reason-item:nth-child(4n + 3) > svg { background: linear-gradient(135deg, var(--rk-blue), #3fa6e0); box-shadow: 0 12px 28px rgba(28, 139, 201, 0.35); }
+.reason-item:nth-child(4n + 4) > svg { background: linear-gradient(135deg, var(--rk-red), #f26b60); box-shadow: 0 12px 28px rgba(234, 74, 62, 0.35); }
+
+.reason-item:hover {
+  background: var(--rk-indigo);
+}
+
+.service-item__icon {
+  background: linear-gradient(135deg, var(--rk-indigo), var(--rk-blue));
+  box-shadow: 0 12px 28px rgba(28, 139, 201, 0.3);
+}
+
+.service-item:hover {
+  border-color: var(--rk-blue);
+}
+
+.journey__step:nth-child(1) .journey__num { background: var(--rk-orange); }
+.journey__step:nth-child(2) .journey__num { background: var(--rk-indigo); color: #fff; }
+.journey__step:nth-child(3) .journey__num { background: var(--rk-blue); color: #fff; }
+.journey__step:nth-child(4) .journey__num { background: var(--rk-red); color: #fff; }
+
+.journey::before {
+  background: repeating-linear-gradient(90deg, var(--rk-indigo) 0 10px, transparent 10px 18px);
+  opacity: 0.4;
+}
+
+.journey__cta > a:nth-child(2) {
+  border: 2px solid var(--rk-indigo);
+  color: var(--rk-indigo);
+}
+
+.model-feature__num {
+  color: var(--rk-blue);
+}
+
+.model-feature:nth-child(4n + 2) .model-feature__num { color: var(--rk-orange); }
+.model-feature:nth-child(4n + 3) .model-feature__num { color: var(--rk-red); }
+.model-feature:nth-child(4n + 4) .model-feature__num { color: var(--rk-indigo); }
+
+.model-feature:hover {
+  background: var(--rk-indigo);
+}
+
+.doc-list svg,
+.model-testride li svg {
+  color: var(--rk-blue);
+}
+
+.model-testride li svg {
+  background: var(--rk-blue);
+  color: #fff;
+}
+
+/* ---------- Dark sections ---------- */
+.discover-section,
+.model-related {
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(28, 139, 201, 0.28), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(240, 148, 55, 0.18), transparent 50%),
+    var(--rk-night);
+}
+
+.vehicle-card {
+  background: var(--rk-night-2);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.vehicle-card:hover {
+  box-shadow: 0 0 0 1px var(--rk-orange), 0 22px 50px rgba(240, 148, 55, 0.25);
+}
+
+.vehicle-card__image-wrap {
+  background: radial-gradient(circle at 50% 65%, #2c2970, #14123d);
+}
+
+.vehicle-card__segment {
+  color: var(--rk-blue-light) !important;
+}
+
+.category-tabs > button[aria-selected="true"] {
+  color: var(--rk-night);
+}
+
+.category-tile__shade {
+  background: linear-gradient(0deg, rgba(18, 16, 58, 0.94) 0%, rgba(18, 16, 58, 0.35) 55%, transparent 100%);
+}
+
+.partnership {
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(240, 148, 55, 0.2), transparent 55%),
+    radial-gradient(ellipse at 100% 0%, rgba(28, 139, 201, 0.22), transparent 50%),
+    var(--rk-night);
+  position: relative;
+}
+
+.partnership__star {
+  height: 260px;
+  opacity: 0.08;
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 260px;
+}
+
+.partnership__logo--dealer {
+  background: #ffffff;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+  gap: 6px;
+  padding: 18px;
+}
+
+.partnership__logo--dealer .rakshitha-logo {
+  height: auto;
+  width: 100%;
+}
+
+.partnership__logo--dealer small {
+  color: var(--rk-orange);
+  font-size: 0.74rem;
+  letter-spacing: 0.4em;
+  margin-top: 0;
+}
+
+.partnership__logo--hero {
+  background: linear-gradient(145deg, var(--rk-indigo), var(--rk-blue));
+  gap: 8px;
+  padding: 16px;
+}
+
+.partnership__logo--hero .hero-logo {
+  height: auto;
+}
+
+.partnership__logo--hero .hero-logo__fallback {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  line-height: 1.05;
+  text-align: center;
+}
+
+.partnership__logo--hero small {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.partnership__x {
+  color: var(--rk-orange);
+}
+
+.partnership__copy .eyebrow {
+  color: var(--rk-orange);
+}
+
+.partnership__points span:nth-child(1) { border-color: var(--rk-orange); }
+.partnership__points span:nth-child(2) { border-color: var(--rk-blue); }
+.partnership__points span:nth-child(3) { border-color: var(--rk-red); }
+
+.exchange-band {
+  background:
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.05) 0 18px, transparent 18px 36px),
+    linear-gradient(110deg, var(--rk-indigo) 0%, var(--rk-blue) 100%);
+}
+
+.exchange-band__copy .eyebrow {
+  color: #ffd2a3;
+}
+
+.exchange-band .button,
+.exchange-band button,
+.exchange-band__inner > a {
+  background: var(--rk-orange);
+  border-color: var(--rk-orange);
+  color: var(--rk-night);
+}
+
+.exchange-band__mark {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.closing-band {
+  background:
+    linear-gradient(110deg, transparent 0 62%, var(--rk-orange) 62% 63.4%, transparent 63.4% 64.8%, var(--rk-blue) 64.8% 65.6%, transparent 65.6% 66.8%, var(--rk-red) 66.8% 67.3%, transparent 67.3%),
+    var(--rk-night);
+}
+
+.closing-band__icon {
+  background: var(--rk-blue);
+}
+
+.catalog-intro,
+.page-intro,
+.page-intro--about,
+.page-intro--exchange,
+.model-hero {
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(28, 139, 201, 0.3), transparent 55%),
+    radial-gradient(ellipse at 0% 0%, rgba(240, 148, 55, 0.14), transparent 45%),
+    var(--rk-night);
+}
+
+.page-intro::after {
+  background: var(--rk-orange);
+  box-shadow: 30px 0 0 -2px var(--rk-blue), 56px 0 0 -4px var(--rk-red);
+}
+
+.catalog-intro__image-wrap::before {
+  background: linear-gradient(90deg, var(--rk-night), transparent 35%);
+}
+
+.catalog-intro .eyebrow,
+.page-intro .eyebrow,
+.discover-section .eyebrow,
+.model-related .eyebrow {
+  color: var(--rk-orange);
+}
+
+.model-hero .eyebrow {
+  color: var(--rk-blue-light);
+}
+
+.model-hero__badge {
+  background: var(--rk-orange);
+  color: var(--rk-night);
+}
+
+.spec-strip {
+  background: var(--rk-night-2);
+}
+
+.spec-strip__item:nth-child(1) svg { color: var(--rk-orange); }
+.spec-strip__item:nth-child(2) svg { color: var(--rk-blue-light); }
+.spec-strip__item:nth-child(3) svg { color: var(--rk-red); }
+.spec-strip__item:nth-child(4) svg { color: #8a86e0; }
+
+.emi-calculator__result {
+  background:
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.04) 0 16px, transparent 16px 32px),
+    linear-gradient(160deg, var(--rk-indigo), var(--rk-night));
+}
+
+.emi-calculator__label {
+  color: var(--rk-orange);
+}
+
+.emi-calculator__bar {
+  background: var(--rk-blue-light);
+}
+
+.emi-calculator__bar span {
+  background: var(--rk-orange);
+}
+
+.emi-field input[type="range"] {
+  background: linear-gradient(90deg, var(--rk-orange) var(--fill), #e2e1ef var(--fill));
+}
+
+.emi-field input[type="range"]::-webkit-slider-thumb {
+  border-color: var(--rk-indigo);
+}
+
+.emi-field input[type="range"]::-moz-range-thumb {
+  border-color: var(--rk-indigo);
+}
+
+.faq-item[data-state="open"] {
+  background: var(--rk-indigo);
+}
+
+.faq-item[data-state="open"] .faq-item__q svg {
+  color: var(--rk-orange);
+}
+
+.faq-item[data-state="open"] .faq-item__a {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.site-footer {
+  background: var(--rk-night);
+}
+
+.mobile-action-bar {
+  background: var(--rk-night);
+}
+
+.coverage-band {
+  background: var(--rk-indigo);
+}
+
+/* Form submit buttons and other primary buttons on light backgrounds */
+.form-panel button[type="submit"] {
+  font-weight: 800;
+}
+
+@keyframes star-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero__star {
+    bottom: auto;
+    height: 64px;
+    left: auto;
+    right: 18px;
+    top: 24px;
+    width: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__star {
+    animation: none;
+  }
+}
+
+.hero__eyebrow.eyebrow {
+  color: var(--rk-night);
+}

@@ -14,7 +14,7 @@ import {
   Wrench,
 } from "lucide-react";
 
-import { HeroLogo } from "@/components/brand";
+import { BrandStar, HeroLogo, RakshithaLogo } from "@/components/brand";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { VehicleCard } from "@/components/vehicle-card";
@@ -60,6 +60,7 @@ export function HomePage() {
         <img key={slide.image} className="hero__image" src={slide.image} alt={slide.alt} fetchPriority="high" />
         <div className="hero__overlay" />
         <div className="hero__slash" aria-hidden="true" />
+        <BrandStar className="hero__star" />
         <div className="hero__content page-container" key={activeSlide}>
           <p className="eyebrow hero__eyebrow">{slide.eyebrow}</p>
           <h1>{slide.title}</h1>
@@ -94,7 +95,7 @@ export function HomePage() {
             </Button>
           </div>
         </div>
-        <div className="hero__side-label" aria-hidden="true">HERO · RAKSHITHA MOTORS</div>
+        <div className="hero__side-label" aria-hidden="true">RAKSHITHA MOTORS · HERO</div>
       </section>
 
       <div className="offer-ticker" aria-label="Dealership highlights">
@@ -192,17 +193,21 @@ export function HomePage() {
 
 
       <section className="partnership">
+        <BrandStar className="partnership__star" />
         <div className="partnership__inner page-container">
-          <div className="partnership__logos reveal" aria-label={`Hero MotoCorp and ${siteInfo.name}`}>
-            <div className="partnership__logo partnership__logo--hero"><HeroLogo /></div>
-            <span className="partnership__x" aria-hidden="true">×</span>
+          <div className="partnership__logos reveal" aria-label={`${siteInfo.name} and Hero MotoCorp`}>
             <div className="partnership__logo partnership__logo--dealer">
-              <span>{siteInfo.name}</span>
-              <small>Authorized Dealer</small>
+              <RakshithaLogo tone="color" />
+              <small>Motors</small>
+            </div>
+            <span className="partnership__x" aria-hidden="true">×</span>
+            <div className="partnership__logo partnership__logo--hero">
+              <HeroLogo />
+              <small>Authorized dealer</small>
             </div>
           </div>
           <div className="partnership__copy reveal">
-            <p className="eyebrow">Official Hero partner</p>
+            <p className="eyebrow">Rakshitha × Hero MotoCorp</p>
             <h2>The power of Hero. The care of {siteInfo.name}.</h2>
             <p>
               {siteInfo.name} is an authorized Hero MotoCorp dealership. That means the full Hero range, genuine Hero parts and
