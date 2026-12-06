@@ -1,7 +1,11 @@
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronRight, Gauge, IndianRupee, MessageCircle, Tag, Zap } from "lucide-react";
 
+import { QuickLeadForm } from "@/components/dealer-sections";
 import { EmiCalculator } from "@/components/emi-calculator";
+import { coloursFor, onRoadBreakdown, rupee, stockCount } from "@/data/dealer";
+import { track } from "@/lib/leads";
 import { Button } from "@/components/ui/button";
 import { VehicleCard } from "@/components/vehicle-card";
 import { WhatsAppForm } from "@/components/whatsapp-form";
@@ -19,6 +23,19 @@ export function ModelPage({ vehicle }: { vehicle: VehicleRecord }) {
   const related = vehicles.filter((item) => item.category === vehicle.category && item.id !== vehicle.id).slice(0, 3);
   const wa = whatsappLink(vehicle.name);
   const categoryLabel = vehicle.category === "Electric" ? "Vida Electric" : vehicle.category;
+  const colours = coloursFor(vehicle.category);
+  const [colour, setColour] = useState(colours.find((c) => c.inStock)?.name ?? colours[0]?.name ?? "");
+  const [withAccessories, setWithAccessories] = useState(true);
+  const price = useMemo(
+    () => onRoadBreakdown(vehicle.id, vehicle.category === "Electric", withAccessories),
+    [vehicle.id, vehicle.category, withAccessories],
+  );
+  const stock = stockCount[vehicle.id] ?? 0;
+  const selected = colours.find((c) => c.name === colour);
+
+  useEffect(() => {
+    track("view_model", { model: vehicle.name, category: vehicle.category });
+  }, [vehicle.name, vehicle.category]);
 
   return (
     <>
@@ -36,6 +53,26 @@ export function ModelPage({ vehicle }: { vehicle: VehicleRecord }) {
             <p className="eyebrow">Hero · {vehicle.segment}</p>
             <h1>{vehicle.name}</h1>
             <p className="model-hero__tagline">{vehicle.tagline}</p>
+            <div className="rk-colours">
+              <p className="rk-colours__label">
+                Colour: <strong>{colour}</strong>
+                <span className={`rk-stock${selected?.inStock ? "" : " is-out"}`}>{selected?.inStock ? "In stock" : "On order · 7–10 days"}</span>
+              </p>
+              <div className="rk-colours__list" role="radiogroup" aria-label="Choose colour">
+                {colours.map((c) => (
+                  <button
+                    key={c.name}
+                    type="button"
+                    role="radio"
+                    aria-checked={colour === c.name}
+                    aria-label={`${c.name}${c.inStock ? ", in stock" : ", on order"}`}
+                    className={`rk-swatch${colour === c.name ? " is-active" : ""}${c.inStock ? "" : " is-out"}`}
+                    style={{ "--swatch": c.hex } as React.CSSProperties}
+                    onClick={() => setColour(c.name)}
+                  />
+                ))}
+              </div>
+            </div>
             <div className="model-hero__actions">
               <Button asChild size="lg">
                 <a href="#test-ride">Book test ride <ArrowRight aria-hidden="true" /></a>
@@ -59,8 +96,8 @@ export function ModelPage({ vehicle }: { vehicle: VehicleRecord }) {
         <div className="spec-strip page-container">
           <div className="spec-strip__item"><Tag aria-hidden="true" /><span>Segment</span><strong>{vehicle.segment}</strong></div>
           <div className="spec-strip__item">{vehicle.category === "Electric" ? <Zap aria-hidden="true" /> : <Gauge aria-hidden="true" />}<span>Engine</span><strong>{vehicle.engine}</strong></div>
-          <div className="spec-strip__item"><IndianRupee aria-hidden="true" /><span>On-road price</span><strong>Ask our team</strong></div>
-          <div className="spec-strip__item"><Check aria-hidden="true" /><span>Availability</span><strong>Enquire today</strong></div>
+          <div className="spec-strip__item"><IndianRupee aria-hidden="true" /><span>On-road from (est.)</span><strong>{rupee.format(price.total)}</strong></div>
+          <div className="spec-strip__item"><Check aria-hidden="true" /><span>Availability</span><strong>{stock > 0 ? `${stock} in showroom` : "On order"}</strong></div>
         </div>
       </section>
 
@@ -82,13 +119,44 @@ export function ModelPage({ vehicle }: { vehicle: VehicleRecord }) {
         </p>
       </section>
 
+      <section className="rk-section rk-onroad" id="price">
+        <div className="rk-container rk-onroad__grid">
+          <div className="reveal">
+            <p className="rk-label">On-road price</p>
+            <h2 className="rk-title">What the {vehicle.name} costs on the road.</h2>
+            <p className="rk-price__text">
+              An estimate for registration in our city. Our team confirms the exact price, today's offers and your
+              exchange value on a quick call.
+            </p>
+            <label className="rk-toggle">
+              <input type="checkbox" checked={withAccessories} onChange={(e) => setWithAccessories(e.target.checked)} />
+              <span>Include essential accessories pack</span>
+            </label>
+          </div>
+          <div className="rk-price__card reveal">
+            <dl className="rk-price__rows">
+              <div><dt>Ex-showroom</dt><dd>{rupee.format(price.price)}</dd></div>
+              <div><dt>Registration (RTO)</dt><dd>{rupee.format(price.rto)}</dd></div>
+              <div><dt>Insurance (1 + 5 years)</dt><dd>{rupee.format(price.insurance)}</dd></div>
+              <div><dt>Handling</dt><dd>{rupee.format(price.handling)}</dd></div>
+              {withAccessories ? <div><dt>Accessories pack</dt><dd>{rupee.format(price.accessories)}</dd></div> : null}
+            </dl>
+            <div className="rk-price__total">
+              <span>Estimated on-road</span>
+              <strong>{rupee.format(price.total)}</strong>
+            </div>
+            <QuickLeadForm kind="price" model={vehicle.name} cta="Get exact price" note="Includes today's offers and your exchange value." />
+          </div>
+        </div>
+      </section>
+
       <section className="model-emi">
         <div className="page-container">
           <div className="section-heading reveal">
             <p className="eyebrow">Plan your purchase</p>
             <h2>Make the {vehicle.name} yours.</h2>
           </div>
-          <EmiCalculator defaultPrice={vehicle.category === "Motorcycles" && /Xpulse|Karizma|160R/.test(vehicle.name) ? 180000 : 100000} title={`EMI for the ${vehicle.name}`} />
+          <EmiCalculator key={price.total} defaultPrice={Math.min(400000, Math.max(50000, Math.round(price.total / 1000) * 1000))} title={`EMI for the ${vehicle.name}`} />
         </div>
       </section>
 

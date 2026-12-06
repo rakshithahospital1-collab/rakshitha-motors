@@ -3,6 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
 import { HeroLogo, RakshithaLogo } from "@/components/brand";
+import { DeliveryWall, PriceTeaser, ReviewsSection, TeamSection, TodayStrip } from "@/components/dealer-sections";
+import { onRoadBreakdown, rupee } from "@/data/dealer";
 import { heroSlides, siteInfo, vehicles, type VehicleCategory } from "@/data/site";
 
 const SLIDE_MS = 7000;
@@ -337,7 +339,9 @@ function ModelCarousel() {
               <span className="rk-product__meta">{vehicle.segment}</span>
               <span className="rk-product__name">{vehicle.name}</span>
               <span className="rk-product__foot">
-                <span>Ask for on-road price</span>
+                <span>
+                  On-road from <strong>{rupee.format(onRoadBreakdown(vehicle.id, vehicle.category === "Electric").total)}</strong>
+                </span>
                 <ArrowUpRight aria-hidden="true" />
               </span>
             </Link>
@@ -420,10 +424,15 @@ export function HomePage() {
     <>
       <HeroSlider />
       <HelpBar />
+      <TodayStrip />
       <CategoryTiles />
       <FindYourRide />
+      <PriceTeaser />
+      <DeliveryWall />
       <Benefits />
       <ModelCarousel />
+      <TeamSection />
+      <ReviewsSection />
       <DealerSection />
     </>
   );

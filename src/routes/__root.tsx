@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { siteInfo } from "@/data/site";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -110,12 +111,43 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    scripts: analyticsScripts(),
   }),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
+
+function analyticsScripts() {
+  const env = import.meta.env as Record<string, string | undefined>;
+  const ga4 = env["VITE_GA4_ID"];
+  const pixel = env["VITE_META_PIXEL_ID"];
+  const clarity = env["VITE_CLARITY_ID"];
+  const dealer = {
+    "@context": "https://schema.org",
+    "@type": "MotorcycleDealer",
+    name: siteInfo.name,
+    url: `https://${siteInfo.domain}`,
+    email: siteInfo.email,
+    ...(siteInfo.phone ? { telephone: siteInfo.phone } : {}),
+    ...(siteInfo.address ? { address: siteInfo.address } : {}),
+    brand: { "@type": "Brand", name: "Hero MotoCorp" },
+    description: siteInfo.descriptor,
+  };
+  const scripts: Array<Record<string, string>> = [{ type: "application/ld+json", children: JSON.stringify(dealer) }];
+  if (ga4) {
+    scripts.push({ src: `https://www.googletagmanager.com/gtag/js?id=${ga4}`, async: "true" });
+    scripts.push({ children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga4}');` });
+  }
+  if (pixel) {
+    scripts.push({ children: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixel}');fbq('track','PageView');` });
+  }
+  if (clarity) {
+    scripts.push({ children: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarity}");` });
+  }
+  return scripts;
+}
 
 function RootShell({ children }: { children: ReactNode }) {
   return (

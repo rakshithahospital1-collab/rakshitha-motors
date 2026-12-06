@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { WhatsAppForm } from "@/components/whatsapp-form";
+import { onRoadBreakdown, rupee, stockCount } from "@/data/dealer";
 import { pageCopy, siteInfo, type VehicleCategory } from "@/data/site";
 
 export type Vehicle = {
@@ -26,6 +27,8 @@ export type Vehicle = {
 };
 
 export function VehicleCard({ vehicle, compact = false }: { vehicle: Vehicle; compact?: boolean }) {
+  const onRoad = onRoadBreakdown(vehicle.id, vehicle.category === "Electric").total;
+  const stock = stockCount[vehicle.id] ?? 0;
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<"details" | "testRide">("details");
   const [enquiryStatus, setEnquiryStatus] = useState("");
@@ -52,6 +55,7 @@ export function VehicleCard({ vehicle, compact = false }: { vehicle: Vehicle; co
       <Link to="/models/$modelId" params={{ modelId: vehicle.id }} className="rk-card__media" aria-label={`View ${vehicle.name}`}>
         <img src={vehicle.cutout ?? vehicle.image} alt={`Illustrative ${vehicle.category.toLowerCase()} image`} loading="lazy" />
         {vehicle.badge ? <span className="rk-card__badge">{vehicle.badge}</span> : null}
+        <span className={`rk-stock rk-card__stock${stock > 0 ? "" : " is-out"}`}>{stock > 0 ? "In stock" : "On order"}</span>
       </Link>
       <div className="rk-card__body">
         {vehicle.segment ? <p className="rk-card__meta">{vehicle.segment}</p> : null}
@@ -59,6 +63,11 @@ export function VehicleCard({ vehicle, compact = false }: { vehicle: Vehicle; co
           <Link to="/models/$modelId" params={{ modelId: vehicle.id }}>{vehicle.name}</Link>
         </h3>
         <p className="rk-card__text">{vehicle.tagline}</p>
+        {onRoad > 0 ? (
+          <p className="rk-card__price">
+            On-road from <strong>{rupee.format(onRoad)}</strong>
+          </p>
+        ) : null}
       </div>
       <div className="rk-card__foot">
         <Link to="/models/$modelId" params={{ modelId: vehicle.id }} className="rk-card__link">

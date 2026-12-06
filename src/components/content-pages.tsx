@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, Camera, Check, FileText, Clock3, MapPin, Phone, ShieldCheck, Sparkles, Store, Users, Wrench } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { OffersGrid, QuickLeadForm, ServicePriceList, ServiceSlotBooking } from "@/components/dealer-sections";
 import { EmiCalculator } from "@/components/emi-calculator";
 import { WhatsAppForm } from "@/components/whatsapp-form";
 import {
@@ -56,11 +57,11 @@ export function ServicesPage() {
         <div className="page-container form-band__layout">
           <div className="form-band__copy">
             <p className="eyebrow">{pageCopy.services.formEyebrow}</p>
-            <h2>{pageCopy.services.formTitle}</h2>
-            <p>{pageCopy.services.formDescription}</p>
-            <div className="form-trust-note"><ShieldCheck aria-hidden="true" /><span>{pageCopy.services.formNote}</span></div>
+            <h2>Book a service slot</h2>
+            <p>Pick a day and time that suits you. We confirm on WhatsApp and remind you a day before.</p>
+            <ServicePriceList />
           </div>
-          <div className="form-panel"><WhatsAppForm kind="service" /></div>
+          <div className="form-panel"><ServiceSlotBooking /></div>
         </div>
       </section>
     </>
@@ -197,6 +198,10 @@ export function ContactPage() {
         <div className="contact-details">
           <p className="eyebrow">{pageCopy.contact.contactTitle}</p>
           <h2>{pageCopy.contact.locationTitle}</h2>
+          <div className="rk-contact-actions">
+            <a className="rk-btn rk-btn--solid" href={(siteInfo.phone as string) ? `tel:${(siteInfo.phone as string).replace(/[^\d+]/g, "")}` : "#contact-form"}><Phone aria-hidden="true" /> Call showroom</a>
+            <a className="rk-btn rk-btn--outline" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery)}`} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" /> Get directions</a>
+          </div>
           <div className="contact-detail-list">
             <div className="contact-detail"><MapPin aria-hidden="true" /><div><strong>{pageCopy.contact.addressLabel}</strong><span>{address}</span><span>{city}</span></div></div>
             <div className="contact-detail"><Phone aria-hidden="true" /><div><strong>{pageCopy.contact.phoneLabel}</strong><span>{siteInfo.phone || pageCopy.contact.phonePending}</span></div></div>
@@ -208,7 +213,7 @@ export function ContactPage() {
             <p>{pageCopy.contact.mapNote}</p>
           </div>
         </div>
-        <div className="contact-form-column">
+        <div className="contact-form-column" id="contact-form">
           <div className="contact-form-heading">
             <p className="eyebrow">{pageCopy.contact.messageTitle}</p>
             <h2>{pageCopy.contact.formTitle}</h2>
@@ -266,6 +271,29 @@ export function FinancePage() {
             <div className="form-trust-note"><ShieldCheck aria-hidden="true" /><span>Exact documents depend on the lender. Our team will confirm what you need.</span></div>
           </div>
           <div className="form-panel"><WhatsAppForm kind="finance" /></div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+
+export function OffersPage() {
+  return (
+    <>
+      <PageIntro
+        eyebrow="Offers"
+        title="This month at Rakshitha Motors."
+        description="Current offers on new Hero vehicles, finance and service. Ask our team how to combine them with your exchange."
+      />
+      <section className="rk-section rk-container">
+        <OffersGrid />
+        <div className="rk-offers__cta reveal">
+          <div>
+            <p className="rk-label">Not sure which offer fits?</p>
+            <h2 className="rk-title">Get a call back with your best deal.</h2>
+          </div>
+          <QuickLeadForm kind="contact" cta="Call me back" note="Offers are subject to stock and lender approval." />
         </div>
       </section>
     </>

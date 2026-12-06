@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 
 import { CoBrand } from "@/components/brand";
+import { DemoTag } from "@/components/dealer-sections";
+import { captureAttribution, track } from "@/lib/leads";
 import { Button } from "@/components/ui/button";
 import { navItems, pageCopy, siteInfo } from "@/data/site";
 
@@ -82,6 +84,19 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useScrollReveal();
+
+  useEffect(() => {
+    captureAttribution();
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as HTMLElement | null)?.closest("a");
+      const href = anchor?.getAttribute("href") ?? "";
+      if (href.startsWith("tel:")) track("contact_call", { page: window.location.pathname });
+      else if (href.includes("wa.me")) track("contact_whatsapp", { page: window.location.pathname });
+      else if (href.includes("google.com/maps")) track("find_location", { page: window.location.pathname });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -200,6 +215,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       ) : null}
 
       <MobileActionBar />
+      <DemoTag />
     </>
   );
 }

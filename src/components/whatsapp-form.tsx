@@ -6,7 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { leadForms, leadSchemas, pageCopy, siteInfo, type LeadFormKind, type LeadFormValues } from "@/data/site";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, MessageCircle, Phone } from "lucide-react";
+import { submitLead, track, type Lead, type LeadKind } from "@/lib/leads";
 
 type WhatsAppFormProps = {
   kind: LeadFormKind;
@@ -21,6 +22,8 @@ export function WhatsAppForm({ kind, initialValues, compact = false }: WhatsAppF
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [saved, setSaved] = useState<Lead | null>(null);
 
   function updateField(name: string, value: string) {
     setValues((current) => ({ ...current, [name]: value }));
@@ -49,23 +52,61 @@ export function WhatsAppForm({ kind, initialValues, compact = false }: WhatsAppF
 
     setErrors({});
     const validatedValues = result.data as Record<string, string>;
-    const localNumber = siteInfo.whatsappNumber.replace(/\D/g, "");
-    if (!localNumber) {
-      setStatus(pageCopy.form.whatsappPending);
-      return;
-    }
+    const leadKind: LeadKind = (["testRide", "service", "exchange", "finance", "contact"] as const).includes(kind as never)
+      ? (kind as LeadKind)
+      : kind === "pickup"
+        ? "service"
+        : "contact";
+    const { name = "", mobile = "", vehicle = "", ...rest } = validatedValues;
+    setSubmitting(true);
+    submitLead({ kind: leadKind, name, mobile, model: vehicle || rest["model"] || undefined, details: rest })
+      .then((lead) => {
+        setSaved(lead);
+        setStatus("");
+      })
+      .catch((error: unknown) => setStatus(error instanceof Error ? error.message : pageCopy.form.submitError))
+      .finally(() => setSubmitting(false));
+  }
 
+  function whatsappContinueLink() {
+    const localNumber = siteInfo.whatsappNumber.replace(/\D/g, "");
+    if (!localNumber) return null;
     const recipient = localNumber.startsWith("91") && localNumber.length === 12 ? localNumber : `91${localNumber}`;
     const messageLines = [
       `${siteInfo.name} — ${form.title}`,
       ...form.fields
-        .map((field) => ({ label: field.label, value: validatedValues[field.name] }))
+        .map((field) => ({ label: field.label, value: values[field.name] }))
         .filter((item) => typeof item.value === "string" && item.value.trim().length > 0)
         .map((item) => `${item.label}: ${item.value}`),
     ];
-    const link = `https://wa.me/${recipient}?text=${encodeURIComponent(messageLines.join("\n"))}`;
-    window.open(link, "_blank", "noopener,noreferrer");
-    setStatus(pageCopy.form.whatsappOpened);
+    return `https://wa.me/${recipient}?text=${encodeURIComponent(messageLines.join("\n"))}`;
+  }
+
+  if (saved) {
+    const wa = whatsappContinueLink();
+    const phone = siteInfo.phone.replace(/[^\d+]/g, "");
+    return (
+      <div className="lead-success" role="status">
+        <CheckCircle2 aria-hidden="true" className="lead-success__icon" />
+        <h3>Thanks, {saved.name.split(" ")[0]}! Request received.</h3>
+        <p>
+          Our team will call you on <strong>{saved.mobile}</strong> shortly during showroom hours.
+          Reference: <strong>{saved.id}</strong>
+        </p>
+        <div className="lead-success__actions">
+          {wa ? (
+            <a className="rk-btn rk-btn--solid" href={wa} target="_blank" rel="noreferrer" onClick={() => track("contact_whatsapp", { from: "lead_success" })}>
+              <MessageCircle aria-hidden="true" /> Continue on WhatsApp
+            </a>
+          ) : null}
+          {phone ? (
+            <a className="rk-btn rk-btn--outline" href={`tel:${phone}`} onClick={() => track("contact_call", { from: "lead_success" })}>
+              <Phone aria-hidden="true" /> Call now
+            </a>
+          ) : null}
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -127,8 +168,8 @@ export function WhatsAppForm({ kind, initialValues, compact = false }: WhatsAppF
           );
         })}
       </div>
-      <Button className="form-submit" type="submit">
-        {form.button}
+      <Button className="form-submit" type="submit" disabled={submitting}>
+        {submitting ? "Sending…" : form.button}
         <ArrowUpRight aria-hidden="true" />
       </Button>
       {status ? <p className="form-status" role="status">{status}</p> : null}

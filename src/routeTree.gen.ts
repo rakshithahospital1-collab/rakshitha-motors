@@ -16,9 +16,11 @@ import { Route as ElectricRouteImport } from './routes/electric'
 import { Route as ExchangeRouteImport } from './routes/exchange'
 import { Route as FinanceRouteImport } from './routes/finance'
 import { Route as MotorcyclesRouteImport } from './routes/motorcycles'
+import { Route as OffersRouteImport } from './routes/offers'
 import { Route as PickupDropRouteImport } from './routes/pickup-drop'
 import { Route as ScootersRouteImport } from './routes/scooters'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as AdminLeadsRouteImport } from './routes/admin/leads'
 import { Route as ModelsModelIdRouteImport } from './routes/models.$modelId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -56,6 +58,11 @@ const MotorcyclesRoute = MotorcyclesRouteImport.update({
   path: '/motorcycles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OffersRoute = OffersRouteImport.update({
+  id: '/offers',
+  path: '/offers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PickupDropRoute = PickupDropRouteImport.update({
   id: '/pickup-drop',
   path: '/pickup-drop',
@@ -69,6 +76,11 @@ const ScootersRoute = ScootersRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLeadsRoute = AdminLeadsRouteImport.update({
+  id: '/admin/leads',
+  path: '/admin/leads',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ModelsModelIdRoute = ModelsModelIdRouteImport.update({
@@ -85,9 +97,11 @@ export interface FileRoutesByFullPath {
   '/exchange': typeof ExchangeRoute
   '/finance': typeof FinanceRoute
   '/motorcycles': typeof MotorcyclesRoute
+  '/offers': typeof OffersRoute
   '/pickup-drop': typeof PickupDropRoute
   '/scooters': typeof ScootersRoute
   '/services': typeof ServicesRoute
+  '/admin/leads': typeof AdminLeadsRoute
   '/models/$modelId': typeof ModelsModelIdRoute
 }
 export interface FileRoutesByTo {
@@ -98,9 +112,11 @@ export interface FileRoutesByTo {
   '/exchange': typeof ExchangeRoute
   '/finance': typeof FinanceRoute
   '/motorcycles': typeof MotorcyclesRoute
+  '/offers': typeof OffersRoute
   '/pickup-drop': typeof PickupDropRoute
   '/scooters': typeof ScootersRoute
   '/services': typeof ServicesRoute
+  '/admin/leads': typeof AdminLeadsRoute
   '/models/$modelId': typeof ModelsModelIdRoute
 }
 export interface FileRoutesById {
@@ -112,9 +128,11 @@ export interface FileRoutesById {
   '/exchange': typeof ExchangeRoute
   '/finance': typeof FinanceRoute
   '/motorcycles': typeof MotorcyclesRoute
+  '/offers': typeof OffersRoute
   '/pickup-drop': typeof PickupDropRoute
   '/scooters': typeof ScootersRoute
   '/services': typeof ServicesRoute
+  '/admin/leads': typeof AdminLeadsRoute
   '/models/$modelId': typeof ModelsModelIdRoute
 }
 export interface FileRouteTypes {
@@ -127,9 +145,11 @@ export interface FileRouteTypes {
     | '/exchange'
     | '/finance'
     | '/motorcycles'
+    | '/offers'
     | '/pickup-drop'
     | '/scooters'
     | '/services'
+    | '/admin/leads'
     | '/models/$modelId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -140,9 +160,11 @@ export interface FileRouteTypes {
     | '/exchange'
     | '/finance'
     | '/motorcycles'
+    | '/offers'
     | '/pickup-drop'
     | '/scooters'
     | '/services'
+    | '/admin/leads'
     | '/models/$modelId'
   id:
     | '__root__'
@@ -153,9 +175,11 @@ export interface FileRouteTypes {
     | '/exchange'
     | '/finance'
     | '/motorcycles'
+    | '/offers'
     | '/pickup-drop'
     | '/scooters'
     | '/services'
+    | '/admin/leads'
     | '/models/$modelId'
   fileRoutesById: FileRoutesById
 }
@@ -167,9 +191,11 @@ export interface RootRouteChildren {
   ExchangeRoute: typeof ExchangeRoute
   FinanceRoute: typeof FinanceRoute
   MotorcyclesRoute: typeof MotorcyclesRoute
+  OffersRoute: typeof OffersRoute
   PickupDropRoute: typeof PickupDropRoute
   ScootersRoute: typeof ScootersRoute
   ServicesRoute: typeof ServicesRoute
+  AdminLeadsRoute: typeof AdminLeadsRoute
   ModelsModelIdRoute: typeof ModelsModelIdRoute
 }
 
@@ -224,6 +250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MotorcyclesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/offers': {
+      id: '/offers'
+      path: '/offers'
+      fullPath: '/offers'
+      preLoaderRoute: typeof OffersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pickup-drop': {
       id: '/pickup-drop'
       path: '/pickup-drop'
@@ -245,6 +278,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/leads': {
+      id: '/admin/leads'
+      path: '/admin/leads'
+      fullPath: '/admin/leads'
+      preLoaderRoute: typeof AdminLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/models/$modelId': {
       id: '/models/$modelId'
       path: '/models/$modelId'
@@ -263,9 +303,11 @@ const rootRouteChildren: RootRouteChildren = {
   ExchangeRoute: ExchangeRoute,
   FinanceRoute: FinanceRoute,
   MotorcyclesRoute: MotorcyclesRoute,
+  OffersRoute: OffersRoute,
   PickupDropRoute: PickupDropRoute,
   ScootersRoute: ScootersRoute,
   ServicesRoute: ServicesRoute,
+  AdminLeadsRoute: AdminLeadsRoute,
   ModelsModelIdRoute: ModelsModelIdRoute,
 }
 export const routeTree = rootRouteImport
